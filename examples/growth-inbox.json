@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "kind": "growth-inbox",
+  "cell": "threshold-intel-suite",
+  "notes": "跨会话自生长收件箱模板：日常捕获的增量先记入 intakeLog（pending），由脉搏（pulse）自动去重并带快照合入 private/store.json。",
+  "intakeLog": []
+}

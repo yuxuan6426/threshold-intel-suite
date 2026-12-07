@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "language": "zh-CN",
+  "target": {
+    "scene": "executive-delivery"
+  },
+  "edition": "决策交付视图",
+  "headline": "以稳定证据锚点与自动化门禁驱动「阈值政企数实情报自治套件」高确定性交付",
+  "summary": "聚焦核心结论可核验性与端到端审计闭环，直接服务外部评审与正式交付。",
+  "highlight": {
+    "factId": "core-pipeline",
+    "caption": "全链路零外部依赖，单次编译同步完成溯源核验与指纹签名",
+    "metrics": [
+      {
+        "value": "100%",
+        "label": "稳定 ID 溯源覆盖"
+      },
+      {
+        "value": "0",
+        "label": "外部运行时依赖"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "核心交付机制",
+      "entries": [
+        {
+          "factId": "core-pipeline",
+          "subtitle": "面向外部评审的高置信度编译底座",
+          "bullets": [
+            {
+              "detailId": "traceability",
+              "text": "将分散材料重构为带稳定 factId/detailId 锚点的结构化资产，消除跨轮次失真。"
+            },
+            {
+              "detailId": "gate-check",
+              "text": "内置可执行门禁在导出前拦截断链引用、弱化措辞与底稿照搬。"
+            }
+          ]
+        },
+        {
+          "factId": "receipt-handoff",
+          "subtitle": "可独立复核的交付凭证",
+          "bullets": [
+            {
+              "detailId": "hash-verify",
+              "text": "随成品同步签发含字节长度与 SHA-256 摘要的 receipt.json，确保交付件可独立验真。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

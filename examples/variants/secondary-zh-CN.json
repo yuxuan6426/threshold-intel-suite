@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "language": "zh-CN",
+  "target": {
+    "scene": "pipeline-interop"
+  },
+  "edition": "多技能流水线协同视图",
+  "headline": "面向多 Agent 串联编排的「阈值政企数实情报自治套件」轻耦合回执与脉搏做梦节点",
+  "summary": "突出上下游零信任哈希交接与后台脉搏自动反刍，无缝嵌入复杂工程流水线。",
+  "highlight": {
+    "factId": "receipt-handoff",
+    "caption": "不共享隐式内存，纯靠磁盘契约文件与脉搏快照账本实现可重入协同",
+    "metrics": [
+      {
+        "value": "SHA-256",
+        "label": "上下游产物防篡改校验"
+      },
+      {
+        "value": "O(1)",
+        "label": "单条目快照原子回滚"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "流水线互操作与脉搏自生长",
+      "entries": [
+        {
+          "factId": "receipt-handoff",
+          "subtitle": "支持断点续跑与后台自动做梦的文件协议",
+          "bullets": [
+            {
+              "detailId": "hash-verify",
+              "text": "下游节点启动前自动核验上游 receipt.json 的 SHA-256 指纹，阻断脏数据向下游扩散。"
+            },
+            {
+              "detailId": "snapshot-rollback",
+              "text": "通过 pulse 做梦保留每次自动合并前的完整快照，支持异常增量一键无损回退。"
+            }
+          ]
+        },
+        {
+          "factId": "core-pipeline",
+          "subtitle": "标准化局部编译单元",
+          "bullets": [
+            {
+              "detailId": "gate-check",
+              "text": "以统一退出码向编排层反馈审计结果，确保单步产物达标后再放行下游。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

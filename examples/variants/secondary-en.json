@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "target": {
+    "scene": "pipeline-interop"
+  },
+  "edition": "Pipeline Interop View",
+  "headline": "Loosely-Coupled Receipt Node and Pulse Auto-Dream Ledger for Threshold",
+  "summary": "Focuses on zero-trust SHA-256 handoffs and reversible sleep-time consolidation for multi-skill pipelines.",
+  "highlight": {
+    "factId": "receipt-handoff",
+    "caption": "Brokerless file-and-receipt protocol with atomic per-entry rollback",
+    "metrics": [
+      {
+        "value": "SHA-256",
+        "label": "Artifact Integrity Check"
+      },
+      {
+        "value": "O(1)",
+        "label": "Snapshot Rollback"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Interoperability & Reversible Pulse Growth",
+      "entries": [
+        {
+          "factId": "receipt-handoff",
+          "subtitle": "Resumable disk contract for multi-agent workflows",
+          "bullets": [
+            {
+              "detailId": "hash-verify",
+              "text": "Validates upstream receipt.json SHA-256 digests prior to execution to prevent corrupted handoffs."
+            },
+            {
+              "detailId": "snapshot-rollback",
+              "text": "Preserves pre-merge snapshots during Pulse Auto-Dream runs for instant single-item rollback."
+            }
+          ]
+        },
+        {
+          "factId": "core-pipeline",
+          "subtitle": "Self-verifying compilation stage",
+          "bullets": [
+            {
+              "detailId": "gate-check",
+              "text": "Surfaces deterministic exit codes from pre-export audits so pipelines halt immediately on violations."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

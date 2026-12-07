@@ -1,0 +1,29 @@
+{
+  "description": "Example structural allowlist for mechanical number-traceability auditing. Rendered figures not present in the empirical bundle or journal CSVs must be explicitly declared here.",
+  "structural_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "11",
+    "12",
+    "20",
+    "24",
+    "100"
+  ],
+  "years": [
+    "2018",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "viewport_breakpoints_px": [
+    "390",
+    "768",
+    "1440",
+    "1920",
+    "2560"
+  ]
+}

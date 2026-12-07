@@ -1,0 +1,12 @@
+private/
+.conda/
+.cache/
+node_modules/
+dist/
+out/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

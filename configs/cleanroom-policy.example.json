@@ -1,0 +1,38 @@
+{
+  "description": "Zero-exfiltration cleanroom policy applied to public web builds before any remote deployment.",
+  "allowed_web_files": [
+    ".nojekyll",
+    "index.html",
+    "app.js",
+    "charts.js",
+    "core.js",
+    "live.js",
+    "site.css",
+    "type.css",
+    "data/cockpit-view.json",
+    "data/manifest.json",
+    "data/qa-presets.json",
+    "reports/audit/index.html",
+    "reports/innovation/index.html",
+    "reports/manufacturing/index.html",
+    "reports/trade/index.html",
+    "fonts/daily-song.woff",
+    "fonts/tinos-regular.woff",
+    "fonts/tinos-bold.woff",
+    "fonts/notoserifsc-OFL.txt",
+    "fonts/tinos-OFL.txt"
+  ],
+  "forbidden_extensions": [
+    ".csv",
+    ".jsonl",
+    ".py",
+    ".m",
+    ".env"
+  ],
+  "forbidden_patterns": [
+    "bare_catalog_table_codes",
+    "api_keys_and_bearer_tokens",
+    "html_download_attributes",
+    "raw_evidence_bundle_links"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "target": {
+    "scene": "executive-delivery"
+  },
+  "edition": "Executive Delivery View",
+  "headline": "High-Assurance Threshold Powered by Traceable Fact Anchors and Hard Gates",
+  "summary": "Prioritizes provenance verification and deterministic quality gates for external review.",
+  "highlight": {
+    "factId": "core-pipeline",
+    "caption": "Zero external runtime dependencies with built-in provenance and SHA-256 signing",
+    "metrics": [
+      {
+        "value": "100%",
+        "label": "ID Provenance Coverage"
+      },
+      {
+        "value": "0",
+        "label": "External npm Packages"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Core Delivery Architecture",
+      "entries": [
+        {
+          "factId": "core-pipeline",
+          "subtitle": "Deterministic compilation backbone for formal deliverables",
+          "bullets": [
+            {
+              "detailId": "traceability",
+              "text": "Structures raw inputs into stable factId and detailId anchors to eliminate cross-turn drift."
+            },
+            {
+              "detailId": "gate-check",
+              "text": "Blocks broken references, weak phrasing, and verbatim copy before any artifact is exported."
+            }
+          ]
+        },
+        {
+          "factId": "receipt-handoff",
+          "subtitle": "Independently verifiable handoff manifest",
+          "bullets": [
+            {
+              "detailId": "hash-verify",
+              "text": "Emits a companion receipt.json with byte counts and SHA-256 digests alongside each output."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

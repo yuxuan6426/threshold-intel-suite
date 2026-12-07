@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "suite": {
+    "name": "threshold-intel-suite",
+    "spec": "ASC v1.1",
+    "zeroDependencies": true,
+    "runtime": "node >=22.13.0"
+  },
+  "harnesses": [
+    "antigravity",
+    "codex",
+    "claude-code"
+  ],
+  "pipeline": {
+    "ingest": {
+      "mode": "offline-first",
+      "catalogPageSize": 100,
+      "previewSliceThreshold": 5,
+      "excludePersonalIdentifiers": true,
+      "trapInterceptors": [
+        "asterisk_masked_numbers",
+        "jurisdiction_mismatch",
+        "cumulative_sign_inversion",
+        "empty_or_placeholder_rows",
+        "metadata_year_drift"
+      ]
+    },
+    "model": {
+      "engines": ["matlab", "python"],
+      "matlabIsolation": "temp-sandbox",
+      "baselineHashAlgorithm": "sha256",
+      "subThresholdPoolEnabled": true
+    },
+    "synthesize": {
+      "newsProvider": "bocha-web-search",
+      "fallbackToLocalSeed": true,
+      "prebakedQaCardCount": 24,
+      "streamingGatewayFallback": "prebaked-cards"
+    },
+    "publish": {
+      "effectiveChangeGate": true,
+      "excludeFieldsFromHash": ["built_at", "snapshot.verified_at"],
+      "targets": {
+        "githubPages": {
+          "repo": "https://github.com/<owner>/<cleanroom-repo>.git",
+          "branch": "main",
+          "repoOverlayDir": "templates/cockpit-repo"
+        },
+        "tencentCloud": {
+          "runtime": "Nodejs18.15",
+          "region": "ap-shanghai",
+          "handler": "index.main_handler"
+        }
+      }
+    }
+  }
+}

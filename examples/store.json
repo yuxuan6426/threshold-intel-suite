@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "kind": "fact-store",
+  "cell": "threshold-intel-suite",
+  "meta": {
+    "title": {
+      "zh-CN": "阈值政企数实情报自治套件",
+      "en": "Threshold"
+    },
+    "version": "1.0.0"
+  },
+  "facts": [
+    {
+      "id": "core-pipeline",
+      "category": "architecture",
+      "title": {
+        "zh-CN": "原子证据归档与确定性编排链路",
+        "en": "Atomic Evidence Archive & Deterministic Pipeline"
+      },
+      "subtitle": {
+        "zh-CN": "稳定 ID 映射与零幻觉编译",
+        "en": "Stable ID Mapping & Zero-Hallucination Compilation"
+      },
+      "badge": {
+        "zh-CN": "核心机制",
+        "en": "Core Mechanism"
+      },
+      "details": [
+        {
+          "id": "traceability",
+          "text": {
+            "zh-CN": "原始记录按稳定 factId 与 detailId 切分为独立证据节点，支撑跨场景按需抽取。",
+            "en": "Raw records are decomposed into stable factId and detailId nodes for multi-target projection."
+          }
+        },
+        {
+          "id": "gate-check",
+          "text": {
+            "zh-CN": "每次交付前通过自动化审计脚本核验溯源完整性、表达强度与目标差异度。",
+            "en": "Automated pre-export audit scripts verify ID provenance, phrasing strength, and target differentiation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "receipt-handoff",
+      "category": "integration",
+      "title": {
+        "zh-CN": "脉搏做梦沉淀与 SHA-256 回执交接",
+        "en": "Pulse Auto-Dream & SHA-256 Receipt Handoff"
+      },
+      "subtitle": {
+        "zh-CN": "无中控轻耦合协作与自动反刍",
+        "en": "Brokerless Interop & Sleep-Time Consolidation"
+      },
+      "badge": {
+        "zh-CN": "自治节律",
+        "en": "Autonomous Rhythm"
+      },
+      "details": [
+        {
+          "id": "hash-verify",
+          "text": {
+            "zh-CN": "上下游套件仅通过公开产物文件与携带 SHA-256 指纹的 receipt.json 交接并校真。",
+            "en": "Upstream and downstream cells exchange deliverables strictly through SHA-256 verified receipt.json manifests."
+          }
+        },
+        {
+          "id": "snapshot-rollback",
+          "text": {
+            "zh-CN": "脉搏做梦在后台去重并带 previousSnapshot 快照自动合并新记录，支持单条指令无损恢复。",
+            "en": "Pulse Auto-Dream deduplicates and merges staged records with previousSnapshot backups for single-command rollback."
+          }
+        }
+      ]
+    }
+  ]
+}

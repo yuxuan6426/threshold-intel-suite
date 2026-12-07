@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "name": "threshold-intel-suite",
+  "version": "1.0.0",
+  "files": [
+    "SKILL.md"
+  ],
+  "requirements": [
+    {
+      "id": "threshold-intel-suite-workspace",
+      "kind": "input",
+      "handling": "Dedicated workspace directory registered in ~/.threshold-intel-suite-workspace containing AGENTS.md and references/{zh-CN,en}/index.md."
+    },
+    {
+      "id": "node",
+      "kind": "host",
+      "handling": "Pure Node.js 22.13+ ESM runtime with zero external npm dependencies.",
+      "probe": {
+        "type": "command",
+        "name": "node"
+      }
+    },
+    {
+      "id": "no-negative-echo",
+      "kind": "input",
+      "handling": "Recommended orthogonal meta-skill from https://github.com/yuxuan6426/no-negative-echo; degrades gracefully if absent."
+    }
+  ]
+}
