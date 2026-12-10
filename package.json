@@ -12,6 +12,7 @@
     "pulse": "node scripts/pulse.mjs",
     "growth": "node scripts/growth.mjs",
     "audit": "node scripts/audit.mjs",
+    "evidence": "node scripts/evidence.mjs",
     "export": "node scripts/export.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "question": "青岬和蓝湾 2025 年上半年及 2026 年上半年零部件货值怎么变？",
+  "asOf": "2026-12-10",
+  "periods": [
+    "2025-H1",
+    "2026-H1"
+  ],
+  "intent": {
+    "regions": [
+      "青岬",
+      "蓝湾"
+    ],
+    "measures": [
+      "零部件货值"
+    ]
+  },
+  "sources": [
+    {
+      "id": "fixture-trade",
+      "title": "模拟港口统计",
+      "url": "https://example.org/simulated-trade",
+      "kind": "statistics",
+      "locator": "模拟表，合成数据",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "fixture-law",
+      "title": "模拟政策文本",
+      "url": "https://example.org/simulated-law",
+      "kind": "law",
+      "locator": "模拟附件 A",
+      "verifiedOn": "2026-12-10"
+    }
+  ],
+  "baseline": [
+    {
+      "region": "青岬",
+      "period": "2025-H1",
+      "measure": "零部件货值",
+      "unit": "百万元",
+      "scope": "同口径示例",
+      "value": 120,
+      "yoy": 4,
+      "source": "fixture-trade"
+    },
+    {
+      "region": "青岬",
+      "period": "2026-H1",
+      "measure": "零部件货值",
+      "unit": "百万元",
+      "scope": "同口径示例",
+      "value": 150,
+      "yoy": 25,
+      "source": "fixture-trade"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "青岬",
+      "title": "青岬模拟统计",
+      "region": "青岬",
+      "numeric_fields": [
+        "零部件货值"
+      ],
+      "observed_period_values": [
+        "2025-H1",
+        "2026-H1"
+      ],
+      "coverage_status": "matched_count",
+      "returned_rows": 2,
+      "expected_rows": 2,
+      "numeric_measure_count": 1,
+      "source_urls": [
+        "https://example.org/simulated-trade"
+      ]
+    },
+    {
+      "id": "蓝湾",
+      "title": "蓝湾模拟统计",
+      "region": "蓝湾",
+      "numeric_fields": [
+        "零部件货值"
+      ],
+      "observed_period_values": [
+        "2025-H1",
+        "2026-H1"
+      ],
+      "coverage_status": "matched_count",
+      "returned_rows": 2,
+      "expected_rows": 2,
+      "numeric_measure_count": 1,
+      "source_urls": [
+        "https://example.org/simulated-trade"
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "fixture-policy",
+      "title": "模拟市场准入政策",
+      "version": "模拟版本",
+      "effectiveFrom": "2026-01-01",
+      "sourceIds": [
+        "fixture-law"
+      ],
+      "actions": [
+        "按产品类型与买方市场核对订单。"
+      ],
+      "gaps": [],
+      "observations": [
+        {
+          "region": "青岬",
+          "period": "2026-H1",
+          "level": "city",
+          "market": "模拟市场",
+          "policyScope": "模拟附件 A",
+          "scope": "同口径示例",
+          "measure": "零部件货值",
+          "unit": "百万元",
+          "source": "fixture-trade",
+          "coverage": "complete",
+          "value": 10,
+          "denominator": 100,
+          "denominatorSource": "fixture-trade",
+          "denominatorLocator": "模拟表 · 分母行",
+          "denominatorScope": "同口径示例"
+        },
+        {
+          "region": "蓝湾",
+          "period": "2026-H1",
+          "level": "city",
+          "market": "模拟市场",
+          "policyScope": "模拟附件 A",
+          "scope": "同口径示例",
+          "measure": "零部件货值",
+          "unit": "百万元",
+          "source": "fixture-trade",
+          "coverage": "complete",
+          "value": 14,
+          "denominator": 100,
+          "denominatorSource": "fixture-trade",
+          "denominatorLocator": "模拟表 · 分母行",
+          "denominatorScope": "同口径示例"
+        }
+      ]
+    }
+  ]
+}

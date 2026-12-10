@@ -1,6 +1,6 @@
 ---
 name: threshold-intel-suite
-description: "Maintain a verified Threshold fact store, run Pulse Auto-Dream consolidation, and compile target-specific deliverables."
+description: "Assess decisions with public statistics, policy and news evidence, build reproducible cases, and publish audited Threshold deliverables."
 license: Apache-2.0
 ---
 
