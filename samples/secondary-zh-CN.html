@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复核清单 · 阈值 · 港口观察</title>
+<style>
+*{box-sizing:border-box} html{font:17px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;color:#122f37;background:#f1f5f4}
+body{margin:0;padding:clamp(10px,4vw,60px)} main{max-width:50rem;margin:auto;background:white;padding:clamp(18px,5vw,64px);border-top:6px solid #10635e;overflow-wrap:anywhere}
+header,dl{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+header{padding-bottom:1em;border-bottom:1px solid #b9ccce;line-height:1.45}
+header a{padding:7px 13px;background:#124842;color:white;text-underline-offset:3px;font-size:.93rem}
+h1,h2,h3,p,dd,dl{margin:0}h1{font:600 clamp(1.78rem,4.1vw,2.6rem)/1.23 Georgia,"SimSun",serif;margin:.84em 0 .4em;text-wrap:balance}
+aside{margin:1.4em 0;border-inline-start:4px solid #d35e3c;padding:.8em 1em;background:#f2f7f6}
+dl{margin-top:.65em;justify-content:flex-start}dl:empty{display:none}dl>div{display:flex;flex-direction:column-reverse}
+dt{font-size:.93em}dd{font:bold 2.1rem/1.2 Georgia,serif;color:#0b5752}h2{font-size:1.3em}
+article{padding:1em 0;margin-top:1em;border-top:1px solid #b9ccce;break-inside:avoid}
+h3{font-size:1.1em} article p{color:#365a62}ul{margin:.5em 0 0;padding-left:1.28em}li+li{margin-top:.36em}li::marker{color:#b84625}
+@media print{html{font-size:11pt;background:white}body,main{padding:0}header a{display:none}h1{font-size:20pt}h2{break-after:avoid}}
+</style></head><body><main>
+<header><strong>阈值 · 港口观察 / 复核清单</strong>
+<a id="dl" download="pipeline-interop-zh-CN.json">下载本页 JSON</a></header>
+<h1>交接一份能复算的港口简报</h1><p>模拟案例 · 先核对交付文件，再检查数字的统计范围。以下步骤使用项目自带的虚构数据。</p>
+<aside><p>将输入、核算结果和简报放在一起。每次复算使用新的输出目录。</p><dl><div><dt>回执核对的文件</dt><dd>2</dd></div><div><dt>另存的原始输入</dt><dd>1</dd></div></dl></aside>
+<section><h2>交给下一位复核人</h2><article data-fact-id="receipt-handoff"><h3>核对文件</h3>
+    <p>在仓库根目录运行 Node.js 22.13 或更高版本。</p><ul><li data-detail-id="hash-verify">运行 node scripts/evidence.mjs --case examples/trade-evidence-case.json --out-dir out/port-a，得到 evidence.json、decision-brief.md 和 receipt.json。</li><li data-detail-id="snapshot-rollback">运行 node scripts/evidence.mjs --verify out/port-a。若有改动，保留原目录，把新结果另存到 out/port-b 再核对。</li></ul></article><article data-fact-id="core-pipeline"><h3>复算关键数字</h3>
+    <p>回执检查文件一致性。另行核实来源和统计口径。</p><ul><li data-detail-id="gate-check">核实青岬两期单位和市场一致，再复算 150 ÷ 120 − 1。蓝湾缺少两期全部市场货值，在待补项中列明。</li></ul></article></section></main>
+<script id="raw-json" type="application/octet-stream">ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAiY2VsbCI6ICJ0aHJlc2hvbGQtaW50ZWwtc3VpdGUiLAogICJsYW5ndWFnZSI6ICJ6aC1DTiIsCiAgInRpdGxlIjogIumYiOWAvCDCtyDmuK/lj6Pop4Llr58iLAogICJ0YXJnZXQiOiB7CiAgICAic2NlbmUiOiAicGlwZWxpbmUtaW50ZXJvcCIKICB9LAogICJlZGl0aW9uIjogIuWkjeaguOa4heWNlSIsCiAgImhlYWRsaW5lIjogIuS6pOaOpeS4gOS7veiDveWkjeeul+eahOa4r+WPo+eugOaKpSIsCiAgInN1bW1hcnkiOiAi5qih5ouf5qGI5L6LIMK3IOWFiOaguOWvueS6pOS7mOaWh+S7tu+8jOWGjeajgOafpeaVsOWtl+eahOe7n+iuoeiMg+WbtOOAguS7peS4i+atpemqpOS9v+eUqOmhueebruiHquW4pueahOiZmuaehOaVsOaNruOAgiIsCiAgImhpZ2hsaWdodCI6IHsKICAgICJmYWN0SWQiOiAicmVjZWlwdC1oYW5kb2ZmIiwKICAgICJjYXB0aW9uIjogIuWwhui+k+WFpeOAgeaguOeul+e7k+aenOWSjOeugOaKpeaUvuWcqOS4gOi1t+OAguavj+asoeWkjeeul+S9v+eUqOaWsOeahOi+k+WHuuebruW9leOAgiIsCiAgICAibWV0cmljcyI6IFsKICAgICAgewogICAgICAgICJ2YWx1ZSI6ICIyIiwKICAgICAgICAibGFiZWwiOiAi5Zue5omn5qC45a+555qE5paH5Lu2IgogICAgICB9LAogICAgICB7CiAgICAgICAgInZhbHVlIjogIjEiLAogICAgICAgICJsYWJlbCI6ICLlj6blrZjnmoTljp/lp4vovpPlhaUiCiAgICAgIH0KICAgIF0KICB9LAogICJzZWN0aW9ucyI6IFsKICAgIHsKICAgICAgInRpdGxlIjogIuS6pOe7meS4i+S4gOS9jeWkjeaguOS6uiIsCiAgICAgICJlbnRyaWVzIjogWwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJyZWNlaXB0LWhhbmRvZmYiLAogICAgICAgICAgInRpdGxlIjogIuaguOWvueaWh+S7tiIsCiAgICAgICAgICAic3VidGl0bGUiOiAi5Zyo5LuT5bqT5qC555uu5b2V6L+Q6KGMIE5vZGUuanMgMjIuMTMg5oiW5pu06auY54mI5pys44CCIiwKICAgICAgICAgICJiYWRnZSI6ICLmlofku7blpI3moLgiLAogICAgICAgICAgImJ1bGxldHMiOiBbCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAiZGV0YWlsSWQiOiAiaGFzaC12ZXJpZnkiLAogICAgICAgICAgICAgICJ0ZXh0IjogIui/kOihjCBub2RlIHNjcmlwdHMvZXZpZGVuY2UubWpzIC0tY2FzZSBleGFtcGxlcy90cmFkZS1ldmlkZW5jZS1jYXNlLmpzb24gLS1vdXQtZGlyIG91dC9wb3J0LWHvvIzlvpfliLAgZXZpZGVuY2UuanNvbuOAgWRlY2lzaW9uLWJyaWVmLm1kIOWSjCByZWNlaXB0Lmpzb27jgIIiCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAiZGV0YWlsSWQiOiAic25hcHNob3Qtcm9sbGJhY2siLAogICAgICAgICAgICAgICJ0ZXh0IjogIui/kOihjCBub2RlIHNjcmlwdHMvZXZpZGVuY2UubWpzIC0tdmVyaWZ5IG91dC9wb3J0LWHjgILoi6XmnInmlLnliqjvvIzkv53nlZnljp/nm67lvZXvvIzmiormlrDnu5Pmnpzlj6blrZjliLAgb3V0L3BvcnQtYiDlho3moLjlr7njgIIiCiAgICAgICAgICAgIH0KICAgICAgICAgIF0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJjb3JlLXBpcGVsaW5lIiwKICAgICAgICAgICJ0aXRsZSI6ICLlpI3nrpflhbPplK7mlbDlrZciLAogICAgICAgICAgInN1YnRpdGxlIjogIuWbnuaJp+ajgOafpeaWh+S7tuS4gOiHtOaAp+OAguWPpuihjOaguOWunuadpea6kOWSjOe7n+iuoeWPo+W+hOOAgiIsCiAgICAgICAgICAiYmFkZ2UiOiAi5qih5ouf6LS45piT5pWw5o2uIiwKICAgICAgICAgICJidWxsZXRzIjogWwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgImRldGFpbElkIjogImdhdGUtY2hlY2siLAogICAgICAgICAgICAgICJ0ZXh0IjogIuaguOWunumdkuWyrOS4pOacn+WNleS9jeWSjOW4guWcuuS4gOiHtO+8jOWGjeWkjeeulyAxNTAgw7cgMTIwIOKIkiAx44CC6JOd5rm+57y65bCR5Lik5pyf5YWo6YOo5biC5Zy66LSn5YC877yM5Zyo5b6F6KGl6aG55Lit5YiX5piO44CCIgogICAgICAgICAgICB9CiAgICAgICAgICBdCiAgICAgICAgfQogICAgICBdCiAgICB9CiAgXQp9Cg==</script>
+<script>
+const bytes=Uint8Array.from(atob(document.getElementById('raw-json').textContent),c=>c.charCodeAt(0));
+document.getElementById('dl').href=URL.createObjectURL(new Blob([bytes],{type:'application/json'}));
+</script></body></html>

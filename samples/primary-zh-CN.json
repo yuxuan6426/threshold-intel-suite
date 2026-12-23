@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "cell": "threshold-intel-suite",
+  "language": "zh-CN",
+  "title": "阈值 · 港口观察",
+  "target": {
+    "scene": "executive-delivery"
+  },
+  "edition": "编辑简报",
+  "headline": "青岬上半年零部件货值增长 25%",
+  "summary": "模拟案例 · 青岬、蓝湾、政策与数字均为虚构。两期均统计全部市场，金额单位为百万元。",
+  "highlight": {
+    "factId": "core-pipeline",
+    "caption": "2026 年上半年，青岬货值从上年同期的 120 增至 150。",
+    "metrics": [
+      {
+        "value": "+30",
+        "label": "货值增量（百万元）"
+      },
+      {
+        "value": "+21",
+        "label": "公布同比变化（百分点）"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "发稿前核对这两处",
+      "entries": [
+        {
+          "id": "core-pipeline",
+          "title": "增长率怎么算",
+          "subtitle": "将增量除以上年同期货值。",
+          "badge": "模拟贸易数据",
+          "bullets": [
+            {
+              "detailId": "traceability",
+              "text": "(150 − 120) ÷ 120 = 25%。分母是 2025 年上半年全部市场的零部件货值。"
+            },
+            {
+              "detailId": "gate-check",
+              "text": "本期公布同比 25%，上年同期为 4%。比较两个增速时写“上升 21 个百分点”。"
+            }
+          ]
+        },
+        {
+          "id": "receipt-handoff",
+          "title": "蓝湾能写什么",
+          "subtitle": "订单统计有单独的分母。",
+          "badge": "文件复核",
+          "bullets": [
+            {
+              "detailId": "hash-verify",
+              "text": "蓝湾有 14 百万元订单落入模拟附件 A，占该市场订单的 14%。要写全市场同比，还需补齐两期货值。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

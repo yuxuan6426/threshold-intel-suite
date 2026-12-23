@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review checklist · Threshold · Port notes</title>
+<style>
+*{box-sizing:border-box} html{font:17px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;color:#122f37;background:#f1f5f4}
+body{margin:0;padding:clamp(10px,4vw,60px)} main{max-width:50rem;margin:auto;background:white;padding:clamp(18px,5vw,64px);border-top:6px solid #10635e;overflow-wrap:anywhere}
+header,dl{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+header{padding-bottom:1em;border-bottom:1px solid #b9ccce;line-height:1.45}
+header a{padding:7px 13px;background:#124842;color:white;text-underline-offset:3px;font-size:.93rem}
+h1,h2,h3,p,dd,dl{margin:0}h1{font:600 clamp(1.78rem,4.1vw,2.6rem)/1.23 Georgia,"SimSun",serif;margin:.84em 0 .4em;text-wrap:balance}
+aside{margin:1.4em 0;border-inline-start:4px solid #d35e3c;padding:.8em 1em;background:#f2f7f6}
+dl{margin-top:.65em;justify-content:flex-start}dl:empty{display:none}dl>div{display:flex;flex-direction:column-reverse}
+dt{font-size:.93em}dd{font:bold 2.1rem/1.2 Georgia,serif;color:#0b5752}h2{font-size:1.3em}
+article{padding:1em 0;margin-top:1em;border-top:1px solid #b9ccce;break-inside:avoid}
+h3{font-size:1.1em} article p{color:#365a62}ul{margin:.5em 0 0;padding-left:1.28em}li+li{margin-top:.36em}li::marker{color:#b84625}
+@media print{html{font-size:11pt;background:white}body,main{padding:0}header a{display:none}h1{font-size:20pt}h2{break-after:avoid}}
+</style></head><body><main>
+<header><strong>Threshold · Port notes / Review checklist</strong>
+<a id="dl" download="pipeline-interop-en.json">Download JSON</a></header>
+<h1>Hand off a reproducible port brief</h1><p>Worked example. Use the fictional case to check the files, then review the scope of each number.</p>
+<aside><p>Keep the input alongside the results. Use a fresh folder for each run.</p><dl><div><dt>Files checked by the receipt</dt><dd>2</dd></div><div><dt>Original input to keep</dt><dd>1</dd></div></dl></aside>
+<section><h2>Instructions for the next reviewer</h2><article data-fact-id="receipt-handoff"><h3>Check the outputs</h3>
+    <p>Run Node.js 22.13 or later from the repository root.</p><ul><li data-detail-id="hash-verify">Run node scripts/evidence.mjs --case examples/trade-evidence-case.json --out-dir out/port-a --lang en for evidence.json, decision-brief.md and receipt.json.</li><li data-detail-id="snapshot-rollback">Run node scripts/evidence.mjs --verify out/port-a. If you revise the case, preserve that folder and compare against a fresh run in out/port-b.</li></ul></article><article data-fact-id="core-pipeline"><h3>Check the figures</h3>
+    <p>A file match still requires a separate source review.</p><ul><li data-detail-id="gate-check">Check that the units and market scope match before calculating 150 ÷ 120 − 1 for Qingjia. Flag both all-market values as missing for Lanwan.</li></ul></article></section></main>
+<script id="raw-json" type="application/octet-stream">ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAiY2VsbCI6ICJ0aHJlc2hvbGQtaW50ZWwtc3VpdGUiLAogICJsYW5ndWFnZSI6ICJlbiIsCiAgInRpdGxlIjogIlRocmVzaG9sZCDCtyBQb3J0IG5vdGVzIiwKICAidGFyZ2V0IjogewogICAgInNjZW5lIjogInBpcGVsaW5lLWludGVyb3AiCiAgfSwKICAiZWRpdGlvbiI6ICJSZXZpZXcgY2hlY2tsaXN0IiwKICAiaGVhZGxpbmUiOiAiSGFuZCBvZmYgYSByZXByb2R1Y2libGUgcG9ydCBicmllZiIsCiAgInN1bW1hcnkiOiAiV29ya2VkIGV4YW1wbGUuIFVzZSB0aGUgZmljdGlvbmFsIGNhc2UgdG8gY2hlY2sgdGhlIGZpbGVzLCB0aGVuIHJldmlldyB0aGUgc2NvcGUgb2YgZWFjaCBudW1iZXIuIiwKICAiaGlnaGxpZ2h0IjogewogICAgImZhY3RJZCI6ICJyZWNlaXB0LWhhbmRvZmYiLAogICAgImNhcHRpb24iOiAiS2VlcCB0aGUgaW5wdXQgYWxvbmdzaWRlIHRoZSByZXN1bHRzLiBVc2UgYSBmcmVzaCBmb2xkZXIgZm9yIGVhY2ggcnVuLiIsCiAgICAibWV0cmljcyI6IFsKICAgICAgewogICAgICAgICJ2YWx1ZSI6ICIyIiwKICAgICAgICAibGFiZWwiOiAiRmlsZXMgY2hlY2tlZCBieSB0aGUgcmVjZWlwdCIKICAgICAgfSwKICAgICAgewogICAgICAgICJ2YWx1ZSI6ICIxIiwKICAgICAgICAibGFiZWwiOiAiT3JpZ2luYWwgaW5wdXQgdG8ga2VlcCIKICAgICAgfQogICAgXQogIH0sCiAgInNlY3Rpb25zIjogWwogICAgewogICAgICAidGl0bGUiOiAiSW5zdHJ1Y3Rpb25zIGZvciB0aGUgbmV4dCByZXZpZXdlciIsCiAgICAgICJlbnRyaWVzIjogWwogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJyZWNlaXB0LWhhbmRvZmYiLAogICAgICAgICAgInRpdGxlIjogIkNoZWNrIHRoZSBvdXRwdXRzIiwKICAgICAgICAgICJzdWJ0aXRsZSI6ICJSdW4gTm9kZS5qcyAyMi4xMyBvciBsYXRlciBmcm9tIHRoZSByZXBvc2l0b3J5IHJvb3QuIiwKICAgICAgICAgICJiYWRnZSI6ICJGaWxlIGNoZWNrIiwKICAgICAgICAgICJidWxsZXRzIjogWwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgImRldGFpbElkIjogImhhc2gtdmVyaWZ5IiwKICAgICAgICAgICAgICAidGV4dCI6ICJSdW4gbm9kZSBzY3JpcHRzL2V2aWRlbmNlLm1qcyAtLWNhc2UgZXhhbXBsZXMvdHJhZGUtZXZpZGVuY2UtY2FzZS5qc29uIC0tb3V0LWRpciBvdXQvcG9ydC1hIC0tbGFuZyBlbiBmb3IgZXZpZGVuY2UuanNvbiwgZGVjaXNpb24tYnJpZWYubWQgYW5kIHJlY2VpcHQuanNvbi4iCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAiZGV0YWlsSWQiOiAic25hcHNob3Qtcm9sbGJhY2siLAogICAgICAgICAgICAgICJ0ZXh0IjogIlJ1biBub2RlIHNjcmlwdHMvZXZpZGVuY2UubWpzIC0tdmVyaWZ5IG91dC9wb3J0LWEuIElmIHlvdSByZXZpc2UgdGhlIGNhc2UsIHByZXNlcnZlIHRoYXQgZm9sZGVyIGFuZCBjb21wYXJlIGFnYWluc3QgYSBmcmVzaCBydW4gaW4gb3V0L3BvcnQtYi4iCiAgICAgICAgICAgIH0KICAgICAgICAgIF0KICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJpZCI6ICJjb3JlLXBpcGVsaW5lIiwKICAgICAgICAgICJ0aXRsZSI6ICJDaGVjayB0aGUgZmlndXJlcyIsCiAgICAgICAgICAic3VidGl0bGUiOiAiQSBmaWxlIG1hdGNoIHN0aWxsIHJlcXVpcmVzIGEgc2VwYXJhdGUgc291cmNlIHJldmlldy4iLAogICAgICAgICAgImJhZGdlIjogIkZpY3Rpb25hbCB0cmFkZSBkYXRhIiwKICAgICAgICAgICJidWxsZXRzIjogWwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgImRldGFpbElkIjogImdhdGUtY2hlY2siLAogICAgICAgICAgICAgICJ0ZXh0IjogIkNoZWNrIHRoYXQgdGhlIHVuaXRzIGFuZCBtYXJrZXQgc2NvcGUgbWF0Y2ggYmVmb3JlIGNhbGN1bGF0aW5nIDE1MCDDtyAxMjAg4oiSIDEgZm9yIFFpbmdqaWEuIEZsYWcgYm90aCBhbGwtbWFya2V0IHZhbHVlcyBhcyBtaXNzaW5nIGZvciBMYW53YW4uIgogICAgICAgICAgICB9CiAgICAgICAgICBdCiAgICAgICAgfQogICAgICBdCiAgICB9CiAgXQp9Cg==</script>
+<script>
+const bytes=Uint8Array.from(atob(document.getElementById('raw-json').textContent),c=>c.charCodeAt(0));
+document.getElementById('dl').href=URL.createObjectURL(new Blob([bytes],{type:'application/json'}));
+</script></body></html>

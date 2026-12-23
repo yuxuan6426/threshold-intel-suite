@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "cell": "threshold-intel-suite",
+  "language": "zh-CN",
+  "title": "阈值 · 港口观察",
+  "target": {
+    "scene": "pipeline-interop"
+  },
+  "edition": "复核清单",
+  "headline": "交接一份能复算的港口简报",
+  "summary": "模拟案例 · 先核对交付文件，再检查数字的统计范围。以下步骤使用项目自带的虚构数据。",
+  "highlight": {
+    "factId": "receipt-handoff",
+    "caption": "将输入、核算结果和简报放在一起。每次复算使用新的输出目录。",
+    "metrics": [
+      {
+        "value": "2",
+        "label": "回执核对的文件"
+      },
+      {
+        "value": "1",
+        "label": "另存的原始输入"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "交给下一位复核人",
+      "entries": [
+        {
+          "id": "receipt-handoff",
+          "title": "核对文件",
+          "subtitle": "在仓库根目录运行 Node.js 22.13 或更高版本。",
+          "badge": "文件复核",
+          "bullets": [
+            {
+              "detailId": "hash-verify",
+              "text": "运行 node scripts/evidence.mjs --case examples/trade-evidence-case.json --out-dir out/port-a，得到 evidence.json、decision-brief.md 和 receipt.json。"
+            },
+            {
+              "detailId": "snapshot-rollback",
+              "text": "运行 node scripts/evidence.mjs --verify out/port-a。若有改动，保留原目录，把新结果另存到 out/port-b 再核对。"
+            }
+          ]
+        },
+        {
+          "id": "core-pipeline",
+          "title": "复算关键数字",
+          "subtitle": "回执检查文件一致性。另行核实来源和统计口径。",
+          "badge": "模拟贸易数据",
+          "bullets": [
+            {
+              "detailId": "gate-check",
+              "text": "核实青岬两期单位和市场一致，再复算 150 ÷ 120 − 1。蓝湾缺少两期全部市场货值，在待补项中列明。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

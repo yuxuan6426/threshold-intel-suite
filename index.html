@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' blob:; img-src 'self' data:; script-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阈值 · 把原始读数写成可复核的简报</title>
+<meta name="description" content="青岬的零部件货值从 120 增到 150 百万元，增长 25%。两期公布的同比增速从 4% 升到 25%，相差 21 个百分点。用同一组模拟资料核对分母、追到原始行，再生成一份带出处的简报。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 24h28l-5 6H9z" fill="currentColor"/><path d="M6 22V10h7v12m4 0V5h7v17M3 30h28" stroke="currentColor" stroke-width="2"/><path d="M17 4h7v7h-7z" fill="var(--accent)"/></svg><span>阈值 · 核数台</span></a>
+<div class="links"><a href="#lab"><span lang="zh-CN" class="zh">试算</span><span lang="en" class="en">Lab</span></a><a href="#orders"><span lang="zh-CN" class="zh">分母</span><span lang="en" class="en">Orders</span></a><a href="#brief"><span lang="zh-CN" class="zh">简报</span><span lang="en" class="en">Brief</span></a><a href="#reuse"><span lang="zh-CN" class="zh">带走</span><span lang="en" class="en">Export</span></a><a href="#find"><span lang="zh-CN" class="zh">检索</span><span lang="en" class="en">Lookup</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/threshold-intel-suite" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section class="shell introduction" id="port">
+ <div class="deck">
+  <span class="eyebrow"><span lang="zh-CN" class="zh">阈值核数台 · 模拟港口案例</span><span lang="en" class="en">Threshold · Fictional port data</span></span>
+  <h1><span class="zh">货值涨了 <em>25%</em>，<br>增速变了多少？</span><span class="en">Cargo value rose <em>25%.</em> What about the growth rate?</span></h1>
+  <p class="lede"><span lang="zh-CN" class="zh">用两期读数生成一份带出处的简报。先算青岬的货值，再换个统计范围，看哪些结论还能写进稿子。</span><span lang="en" class="en">Turn two readings into a brief with citations. Change a value or narrow the market to see which claims still hold.</span></p>
+  <div class="actions"><a href="#lab" class="cta primary"><span lang="zh-CN" class="zh">改一笔货值</span><span lang="en" class="en">Try a different value</span> ↓</a><a href="#brief" class="cta"><span lang="zh-CN" class="zh">读生成的简报</span><span lang="en" class="en">Read the brief</span></a></div>
+  <p class="byline"><span lang="zh-CN" class="zh">9 种情景 · 在浏览器核算</span><span lang="en" class="en">9 scenarios · Runs locally</span> · <a href="#own" id="jumpOwn"><span lang="zh-CN" class="zh">用自己的资料</span><span lang="en" class="en">Use your data</span></a></p>
+ </div>
+ <figure class="print">
+  <div class="imprint"><b><span lang="zh-CN" class="zh">青岬港 · 零部件货值</span><span lang="en" class="en">Qingjia · Parts shipments</span></b><span class="legend"><span lang="zh-CN" class="zh">一格代表 30 百万元</span><span lang="en" class="en">30 million yuan per box</span></span></div>
+  <div class="scene"><svg class="quay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 257" fill="none" aria-hidden="true">
+ <defs>
+  <pattern id="tidelines" width="101" height="25" patternUnits="userSpaceOnUse"><path d="M1 6h25m7 0h41M55 17h17m4 0h15M5 16h7" stroke="#ebfcf2" stroke-width="1.7" opacity=".42"/></pattern>
+  <g id="box"><rect x="1.8" y="1.8" width="59" height="26" rx="1" fill="currentColor" stroke="#143844" stroke-width="2.6"/><path d="M8 6v17m7-17v17m6-17v17m7-17v17m7-17v17m7-17v17m7-17v17m6-17v17" stroke="#123a45" opacity=".5" stroke-width="1.7"/></g>
+  <g id="vessel">
+   <path d="M7 3h38l12 8h140l8-9h50l-10 16-18 18H25L13 27z" fill="#123943"/>
+   <path d="M15 21h221l-12 13H25Z" fill="#d45231"/><path d="M217 8h25M20 10h13" stroke="#faf5dd" stroke-width="3.5"/>
+   <path d="M20 2v-49h27V3M13-31v-16h40v16zm13-16v-20m13 20v-10" fill="#fff5dc" stroke="#113744" stroke-width="3.2"/>
+   <path d="M19-39h7m4 0h6m3 0h7m-21 20h16M26-65h15" stroke="#0f3b44" stroke-width="5.5"/>
+   <circle cx="226" cy="15" r="2" fill="#fff5dc"/>
+   <use href="#box" x="60" y="-21" color="#67aea8"/><use href="#box" x="123" y="-21" color="#eed298"/>
+   <use href="#box" x="60" y="-51" color="#eed298"/><use href="#box" x="123" y="-51" color="#62a6a0"/>
+  </g>
+  <g id="gantry" stroke="currentColor" stroke-linejoin="round">
+   <path d="M6 109 24 43h23l22 66M21 109l15-56 18 56M-5 109h85M24 43V0h11l12 43M0 37h137v7H0z" stroke-width="4"/>
+   <path d="m4 35 22-34 105 35M36 3l31 34m-45-4L35 7M16 68h39m-47 26h54" stroke-width="2.8"/>
+   <path d="M114 46v27l-6 7h12l-6-7" stroke-width="2"/>
+   <path d="M1 28h14v14H1z" fill="currentColor"/>
+  </g>
+ </defs>
+ <path fill="#e6f1e9" d="M0 0h600v257H0z"/>
+ <circle cx="432" cy="71" r="52" fill="#f9a861"/>
+ <g stroke="#fffdf0" stroke-width="5" stroke-linecap="round">
+  <path d="M379 44h94m-51 13h79m-366 8h64M15 40h79M49 52h70m111-20h32"/>
+ </g>
+ <path d="m0 124 58-13 27-9 31 2 38-15 53 8 35-9 47 11 55-18 37 11 39 9 42 3 25-9 67-2 46 19v73H0z" fill="#b7d9d1"/>
+ <path d="M0 135h19v-14h49v6h20v-5h8v-19h8v21h28v-13h16v10h11v-7h29v7h12v-8h8v-8h18v13h26v-8h12v-9h11v21h38v-18h20v17h23v-9h27v9h107v-16h18v20h22v-16h20v-7h3v-4h15v15h20v-7h12v54H0z" fill="#7cb6b1"/>
+ <use href="#gantry" transform="translate(29 10) scale(1.03)" color="#448486"/>
+ <use href="#gantry" transform="translate(245 10) scale(1.06)" color="#174959"/>
+ <use href="#gantry" transform="translate(582 20) scale(-1 .94)" color="#48888c"/>
+ <g stroke="#12434b" stroke-linecap="round" stroke-width="2.7">
+  <path d="M159 31q6-2 11 4 2-7 12-7m7 18q6-2 11 3 3-7 11-7M354 19q7-1 10 4 2-7 10-7"/>
+ </g>
+ <path d="M0 146h600v112H0z" fill="#2d777d"/>
+ <path d="M0 146h600v112H0z" fill="url(#tidelines)"/>
+ <use href="#vessel" x="13" y="151"/>
+ <use href="#vessel" x="322" y="151"/>
+ <use href="#box" x="382" y="70" color="#fa763e"/>
+ <g fill="#113844" opacity=".4">
+  <path d="M34 187h224l-36 20h-32l-13 13H95l-19-12H43zM344 187h222l-15 12h-32l-17 21H385l-10-9h-16z"/>
+ </g>
+ <g stroke="#d9f2e7" stroke-width="3" stroke-linecap="round">
+  <path d="M14 187h250m57 0h244M33 203h24m20-2h54m13 2h94m98 2h47m46-2h56m13 0h36M163 214h57m164 1h44m-145-19h29"/>
+ </g>
+ <path d="M451 238h41m5 0h16m-84 11h33m6 0h13m-58-16h21" stroke="#ffc68b" stroke-width="3"/>
+</svg></div>
+  <div class="portPair">
+   <div><span><span lang="zh-CN" class="zh">2025 年上半年</span><span lang="en" class="en">First half of 2025</span></span><strong>120 <small><span lang="zh-CN" class="zh">百万元</span><span lang="en" class="en">million yuan</span></small></strong><span><span lang="zh-CN" class="zh">公布同比 +4%</span><span lang="en" class="en">YoY +4%</span></span></div>
+   <div><span><span lang="zh-CN" class="zh">2026 年上半年</span><span lang="en" class="en">First half of 2026</span></span><strong>150 <small><span lang="zh-CN" class="zh">百万元</span><span lang="en" class="en">million yuan</span></small></strong><span><span lang="zh-CN" class="zh">公布同比 +25%</span><span lang="en" class="en">YoY +25%</span></span></div>
+  </div>
+  <figcaption><span lang="zh-CN" class="zh">公布同比增速上升了 21 个百分点。</span><span lang="en" class="en">Subtract the two rates. Growth rose by 21 percentage points.</span></figcaption>
+ </figure>
+</section>
+<section class="harbor" id="lab"><div class="shell">
+ <div class="titlepair"><div><span class="eyebrow"><span lang="zh-CN" class="zh">01 / 比较货值</span><span lang="en" class="en">01 / Compare cargo values</span></span>
+ <h2><span lang="zh-CN" class="zh">先看两个数能不能比</span><span lang="en" class="en">Can these figures be compared?</span></h2></div>
+ <p><span lang="zh-CN" class="zh">青岬的两期金额以百万元计。选一项改变，或直接输入新数字。手动改数后，简报会撤下原先公布的同比。</span><span lang="en" class="en">Amounts are in millions of yuan. Change one assumption or edit the values. A manual edit removes the originally reported rates from the brief.</span></p></div>
+ <div class="quayControls">
+  <div class="scenario" id="period-set" role="group" data-label="比较条件|Comparison settings"></div>
+  <button class="textlink" id="reset"><span lang="zh-CN" class="zh">恢复原始案例</span><span lang="en" class="en">Reset example</span> ↺</button>
+ </div>
+ <div class="worktable">
+  <div class="inputs">
+   <div class="workhead"><h3><span lang="zh-CN" class="zh">青岬 · 货值</span><span lang="en" class="en">Qingjia · Cargo value</span></h3><span><span lang="zh-CN" class="zh">单位为百万元</span><span lang="en" class="en">Millions of yuan</span></span></div>
+   <label for="baseRead"><span><span lang="zh-CN" class="zh">2025 年上半年</span><span lang="en" class="en">First half of 2025</span></span><span id="baseScope" class="smaller"></span></label>
+   <div class="meterRow"><input id="baseRead" type="number" min="0" max="99999" step="0.01" inputmode="decimal" value="120"><meter min="0" max="150" value="120" id="baseMeter" aria-hidden="true"></meter></div>
+   <label for="nowRead"><span><span lang="zh-CN" class="zh">2026 年上半年</span><span lang="en" class="en">First half of 2026</span></span><span id="nowScope" class="smaller"></span></label>
+   <div class="meterRow"><input id="nowRead" type="number" min="0" max="99999" step="0.01" inputmode="decimal" value="150"><meter min="0" max="150" value="150" id="nowMeter" aria-hidden="true"></meter></div>
+   <p class="smaller" id="baseHelp"></p>
+  </div>
+  <div class="reading">
+   <h3 id="decision" aria-live="polite"></h3>
+   <dl id="difference"></dl>
+   <p id="baseCopy"></p>
+   <button class="textlink" id="traceBaseline"><span lang="zh-CN" class="zh">查取数位置</span><span lang="en" class="en">Trace these readings</span> ↘</button>
+  </div>
+ </div>
+ <p role="alert" id="warn" hidden></p>
+ <aside class="namedNote">
+   <b><span lang="zh-CN" class="zh">蓝湾的同比在哪里？</span><span lang="en" class="en">What about Lanwan’s growth?</span></b>
+   <p><span lang="zh-CN" class="zh">目录列出了两座港口。表里却只有青岬的两期全部市场货值。蓝湾还要补齐两个上半年的金额，下面那笔订单也填不了这个空。</span><span lang="en" class="en">The catalogue lists both ports. Only Qingjia has two all-market readings. Lanwan still needs both first-half values. Its market-specific orders below cover a different population.</span></p>
+ </aside>
+</div></section>
+<section class="shell orderBook" id="orders">
+ <div class="titlepair">
+  <div><span class="eyebrow"><span lang="zh-CN" class="zh">02 / 核对分母</span><span lang="en" class="en">02 / Trace the denominator</span></span>
+   <h2 id="orderQuestion"><span lang="zh-CN" class="zh">蓝湾的 14% 从哪来？</span><span lang="en" class="en">Where does Lanwan’s 14% come from?</span></h2></div>
+  <p><span lang="zh-CN" class="zh">只看 2026 年上半年模拟市场的零部件订单。分子是附件 A 覆盖的金额，分母是该地同市场的订单总额，单位均为百万元。</span><span lang="en" class="en">Use first-half 2026 parts orders for one fictional market. Divide the amount covered by Annex A by each region’s total for that market, both in millions of yuan.</span></p>
+ </div>
+ <div class="scenario" id="scope-set" role="group" data-label="订单资料|Order coverage"></div>
+ <div class="tradeGrid">
+  <div class="trades">
+   <div class="workhead"><h3 id="coverage"></h3><span>2026 H1</span></div>
+   <div id="shares" aria-live="polite"></div>
+   <div id="denominator">
+    <label for="total"><span><span lang="zh-CN" class="zh">蓝湾订单总额</span><span lang="en" class="en">Lanwan order total</span></span> <output for="total" id="totalLabel">100</output></label>
+    <input id="total" type="range" min="14" max="280" step="1" value="100">
+    <div class="rangeBounds"><span>14</span><span>280</span></div>
+   </div>
+  </div>
+  <div class="reportNote">
+   <span class="eyebrow"><span lang="zh-CN" class="zh">在简报里怎么写</span><span lang="en" class="en">What can I write?</span></span>
+   <h3 id="coverageNote"></h3><p id="scopeNext"></p>
+   <details id="locators"><summary><span lang="zh-CN" class="zh">展开分子和分母出处</span><span lang="en" class="en">Trace the amounts and totals</span></summary><div id="locations"></div></details>
+  </div>
+ </div>
+</section>
+<section id="brief" class="proofDesk"><div class="shell">
+ <div class="paperhead"><div><span class="eyebrow"><span lang="zh-CN" class="zh">03 / 核算结果</span><span lang="en" class="en">03 / Results</span></span>
+  <h2><span lang="zh-CN" class="zh">你的港口简报</span><span lang="en" class="en">Your port brief</span></h2></div>
+  <div class="actions">
+   <button class="cta" id="copyReport"><span lang="zh-CN" class="zh">复制简报</span><span lang="en" class="en">Copy brief</span></button>
+   <button class="cta primary" id="saveBrief"><span lang="zh-CN" class="zh">下载 Markdown</span><span lang="en" class="en">Save Markdown</span> ↓</button>
+  </div>
+ </div>
+ <div class="proof">
+  <article>
+   <div class="dateline"><b><span lang="zh-CN" class="zh">港口观察 · 教学样例</span><span lang="en" class="en">Port notes · Fictional case</span></b><span>2026.12.10</span></div>
+   <h3 id="caption"></h3><p id="bullet1"></p><p id="bullet2"></p>
+   <p class="folio"><span><span lang="zh-CN" class="zh">待补资料</span><span lang="en" class="en">Still missing</span></span> <span id="gap"></span></p>
+  </article>
+  <aside>
+   <h3><span lang="zh-CN" class="zh">交稿前的三个问题</span><span lang="en" class="en">Three questions for the editor</span></h3>
+   <ol id="checklist"></ol>
+   <div class="trace"><span><span lang="zh-CN" class="zh">核算版本</span><span lang="en" class="en">Result ID</span></span><code id="resultID">…</code></div>
+  </aside>
+ </div>
+ <details id="actual"><summary><span lang="zh-CN" class="zh">查看导出的 Markdown 原文和完整指纹</span><span lang="en" class="en">See the full Markdown and fingerprint</span></summary><pre id="rawBrief"></pre></details>
+</div></section>
+<section class="shell takeHome" id="reuse">
+ <div class="titlepair"><div><span class="eyebrow"><span lang="zh-CN" class="zh">04 / 复用</span><span lang="en" class="en">04 / Reproduce</span></span>
+  <h2><span lang="zh-CN" class="zh">把这次试算带回去</span><span lang="en" class="en">Reproduce this run locally</span></h2></div>
+  <p><span lang="zh-CN" class="zh">另存当前输入，再用同一段代码在本地复算。JSON 便于程序读取，Markdown 便于逐行核对。源材料中的中文名称按原样保留。</span><span lang="en" class="en">Save the current input and rerun the same analysis locally. Use JSON in code and Markdown for review. Original Chinese labels are retained in the files.</span></p>
+ </div>
+ <div class="handoff">
+  <div>
+   <h3><span lang="zh-CN" class="zh">下载你改过的案例</span><span lang="en" class="en">Save the current case</span></h3>
+   <p id="downloadLabel"></p>
+   <div class="actions"><button class="cta primary" id="saveInput">case.json ↓</button><button class="cta" id="saveResult">evidence.json ↓</button></div>
+   <a href="case.json" download="trade-evidence-case.json"><span lang="zh-CN" class="zh">另取未改动的原始示例</span><span lang="en" class="en">Get the original fixture</span> ↓</a>
+  </div>
+  <div>
+   <h3><span lang="zh-CN" class="zh">生成简报和校验回执</span><span lang="en" class="en">Produce a brief and a receipt</span></h3>
+   <p><span lang="zh-CN" class="zh">在源码根目录放入 case.json。使用 Node.js 22.13 或更高版本，输出目录须为空或尚未创建。</span><span lang="en" class="en">Place case.json in the repository root. Use Node.js 22.13 or later and a new or empty output directory.</span></p>
+   <div class="codecell"><code id="cliRun"></code><button class="textlink" id="copyRun"><span lang="zh-CN" class="zh">复制两行命令</span><span lang="en" class="en">Copy both commands</span></button></div>
+   <p><span lang="zh-CN" class="zh">核对两份输出的字节数与 SHA-256。文件一致之后，仍需查阅原文才能确认事实。</span><span lang="en" class="en">Check both files against the receipt. Confirm the factual claims separately with the original documents.</span></p>
+  </div>
+ </div>
+ <details id="own"><summary><span lang="zh-CN" class="zh">换成自己的案例，在浏览器生成简报</span><span lang="en" class="en">Use your own case in the browser</span></summary>
+  <div class="selfRun">
+   <div>
+    <label for="ownInput"><span lang="zh-CN" class="zh">选择与示例结构相同的 JSON 文件，最多 1 MiB。文件仅在浏览器中处理。</span><span lang="en" class="en">Choose a JSON file matching the example, up to 1 MiB. Your data stays in the browser.</span></label>
+    <input type="file" id="ownInput" accept="application/json,.json">
+    <a id="formatLink"><span lang="zh-CN" class="zh">查看字段说明</span><span lang="en" class="en">Case field guide</span> ↗</a>
+   </div>
+   <div><p role="status" id="personalStatus"></p>
+    <div class="actions"><button id="ownMarkdown" disabled>decision-brief.md ↓</button><button id="ownJson" disabled>evidence.json ↓</button><button id="ownClear"><span lang="zh-CN" class="zh">清除</span><span lang="en" class="en">Clear</span></button></div>
+    <p class="smaller"><span lang="zh-CN" class="zh">自己的文件单独处理，不会改变上方港口示例。请确认你有权使用和分享输入资料。</span><span lang="en" class="en">Your file is processed separately. The port example stays intact. Check permissions before sharing any source material.</span></p>
+   </div>
+  </div>
+ </details>
+ <div class="connections">
+  <h3><span lang="zh-CN" class="zh">从试算走到交稿</span><span lang="en" class="en">From calculation to publication</span></h3>
+  <div><a id="editSample"></a><p><span lang="zh-CN" class="zh">同一组资料，写成给读者看的要点。</span><span lang="en" class="en">The example edited for a general audience.</span></p></div>
+  <div><a id="handoffSample"></a><p><span lang="zh-CN" class="zh">把输入、指纹与缺失项交给复核人。</span><span lang="en" class="en">Hand off inputs, fingerprints and gaps.</span></p></div>
+  <div><a id="paperLink" href="https://yuxuan6426.github.io/threshold-cockpit/guide/"><span lang="zh-CN" class="zh">《阈值》浙江数字报</span><span lang="en" class="en">Zhejiang data edition</span> ↗</a><p><span lang="zh-CN" class="zh">另一个真实应用，按期次和来源查读数字。</span><span lang="en" class="en">A separate published example with edition-specific sources.</span></p></div>
+ </div>
+</section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/threshold-intel-suite">README</a></p></noscript>
+</body></html>

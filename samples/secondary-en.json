@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "cell": "threshold-intel-suite",
+  "language": "en",
+  "title": "Threshold · Port notes",
+  "target": {
+    "scene": "pipeline-interop"
+  },
+  "edition": "Review checklist",
+  "headline": "Hand off a reproducible port brief",
+  "summary": "Worked example. Use the fictional case to check the files, then review the scope of each number.",
+  "highlight": {
+    "factId": "receipt-handoff",
+    "caption": "Keep the input alongside the results. Use a fresh folder for each run.",
+    "metrics": [
+      {
+        "value": "2",
+        "label": "Files checked by the receipt"
+      },
+      {
+        "value": "1",
+        "label": "Original input to keep"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Instructions for the next reviewer",
+      "entries": [
+        {
+          "id": "receipt-handoff",
+          "title": "Check the outputs",
+          "subtitle": "Run Node.js 22.13 or later from the repository root.",
+          "badge": "File check",
+          "bullets": [
+            {
+              "detailId": "hash-verify",
+              "text": "Run node scripts/evidence.mjs --case examples/trade-evidence-case.json --out-dir out/port-a --lang en for evidence.json, decision-brief.md and receipt.json."
+            },
+            {
+              "detailId": "snapshot-rollback",
+              "text": "Run node scripts/evidence.mjs --verify out/port-a. If you revise the case, preserve that folder and compare against a fresh run in out/port-b."
+            }
+          ]
+        },
+        {
+          "id": "core-pipeline",
+          "title": "Check the figures",
+          "subtitle": "A file match still requires a separate source review.",
+          "badge": "Fictional trade data",
+          "bullets": [
+            {
+              "detailId": "gate-check",
+              "text": "Check that the units and market scope match before calculating 150 ÷ 120 − 1 for Qingjia. Flag both all-market values as missing for Lanwan."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# threshold-intel-suite
+
+> Qingjia’s cargo value rose from 120 to 150 million yuan, up 25%. Its reported growth rate went from 4% to 25%, a rise of 21 percentage points. Follow the fictional figures to their source rows and produce a brief with citations.
+
+- [Repository](https://github.com/yuxuan6426/threshold-intel-suite)
+- [中英文任务指南](https://yuxuan6426.github.io/threshold-intel-suite/)
+- [English guide](https://yuxuan6426.github.io/threshold-intel-suite/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/threshold-intel-suite/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/threshold-intel-suite/agent.json)
+- [Extended context](https://yuxuan6426.github.io/threshold-intel-suite/llms-full.txt)
+
+青岬的零部件货值从 120 增到 150 百万元，增长 25%。两期公布的同比增速从 4% 升到 25%，相差 21 个百分点。用同一组模拟资料核对分母、追到原始行，再生成一份带出处的简报。
+
+Node.js 22.13+ · node tools/reuse.mjs list · node tools/reuse.mjs show harbor
+标明模拟性质，区分货值、增速与百分点。注明范围、单位和期间，缺失项留空。 Label the case fictional. Distinguish amounts, growth rates and percentage points. State scope, unit and periods. Leave missing values blank.
