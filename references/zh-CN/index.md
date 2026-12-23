@@ -1,22 +1,15 @@
-# 阈值政企数实情报自治套件 · 中文规范总索引
+# 阈值 · 中文索引
 
-- [可复算的公开数据决策案例](evidence.md)
-- [定位与防回潮规范](positioning.md)
-- [标准执行流程](workflow.md)（4 阶段零出域流水线 · 有效变更发布 · 跨设备迁移）
-- [跨会话资产自增长契约](growth.md)
-- [套件脉搏与做梦契约](pulse.md)
+从套件源码根目录开始。公开示例用 Node.js 22.13 以上版本即可。
 
-## 快速命令
+- [复算案例](evidence.md)说明地区、期间、分母和政策记录。
+- [检索手册](../../docs/agent.md)按问题给出源码行、命令和预期结果。
+- [写作与事实库](positioning.md)用于编辑稿、复核稿和出处检查。
+- [生产项目与独立分支](workflow.md)说明另行准备的 Python 脚本、核验方法和发布边界。
+- [本地资料维护](growth.md)和[工作区脉搏](pulse.md)会改动私有状态。查读示例无需调用。
 
-~~~sh
-npm --prefix suites/threshold-intel-suite run pipeline -- status
-npm --prefix suites/threshold-intel-suite run cleanroom
-npm --prefix suites/threshold-intel-suite run publish:pages
-npm --prefix suites/threshold-intel-suite run publish:tencent
-~~~
-
-## 发布目标
-
-- GitHub Pages：https://yuxuan6426.github.io/threshold-cockpit/ （净室静态副本，零原始数据出域）
-- 腾讯云：SCF Web 函数静态处理器 + EdgeOne / COS 部署清单
-- 本地目录：`--target local-dir --out-dir <dir>`
+```sh
+node tools/reuse.mjs search 分母
+node scripts/case-lab.mjs brief harbor
+node scripts/pipeline.mjs status
+```

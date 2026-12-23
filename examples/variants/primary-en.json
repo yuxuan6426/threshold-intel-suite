@@ -4,50 +4,52 @@
   "target": {
     "scene": "executive-delivery"
   },
-  "edition": "Executive Delivery View",
-  "headline": "High-Assurance Threshold Powered by Traceable Fact Anchors and Hard Gates",
-  "summary": "Prioritizes provenance verification and deterministic quality gates for external review.",
+  "edition": "Editorial brief",
+  "headline": "Qingjia’s parts shipments rose 25% by value",
+  "summary": "Worked example. Both ports, the policy and the figures are fictional. Values cover all markets in millions of yuan.",
   "highlight": {
     "factId": "core-pipeline",
-    "caption": "Zero external runtime dependencies with built-in provenance and SHA-256 signing",
+    "caption": "First-half cargo value rose from 120 in 2025 to 150 in 2026.",
     "metrics": [
       {
-        "value": "100%",
-        "label": "ID Provenance Coverage"
+        "value": "+30",
+        "label": "Change in millions of yuan"
       },
       {
-        "value": "0",
-        "label": "External npm Packages"
+        "value": "+21",
+        "label": "Change in reported growth, in points"
       }
     ]
   },
   "sections": [
     {
-      "title": "Core Delivery Architecture",
+      "title": "Two checks before publication",
       "entries": [
         {
           "factId": "core-pipeline",
-          "subtitle": "Deterministic compilation backbone for formal deliverables",
+          "subtitle": "Use the previous year as the base.",
           "bullets": [
             {
               "detailId": "traceability",
-              "text": "Structures raw inputs into stable factId and detailId anchors to eliminate cross-turn drift."
+              "text": "Divide the increase of 30 by the H1 2025 value of 120 to get 25%."
             },
             {
               "detailId": "gate-check",
-              "text": "Blocks broken references, weak phrasing, and verbatim copy before any artifact is exported."
+              "text": "The reported year-on-year growth rate went from 4% to 25%, a rise of 21 percentage points."
             }
-          ]
+          ],
+          "title": "Reproduce the rate"
         },
         {
           "factId": "receipt-handoff",
-          "subtitle": "Independently verifiable handoff manifest",
+          "subtitle": "Read the denominator in the orders table.",
           "bullets": [
             {
               "detailId": "hash-verify",
-              "text": "Emits a companion receipt.json with byte counts and SHA-256 digests alongside each output."
+              "text": "Fictional Annex A covers 14 million yuan of Lanwan’s 100 million in market orders. The all-market series still needs both first-half values."
             }
-          ]
+          ],
+          "title": "A separate figure for Lanwan"
         }
       ]
     }

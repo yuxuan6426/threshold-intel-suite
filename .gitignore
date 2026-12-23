@@ -1,4 +1,5 @@
 private/
+.local/
 .conda/
 .cache/
 node_modules/

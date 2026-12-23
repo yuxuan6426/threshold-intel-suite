@@ -28,6 +28,24 @@ export const domainChecks = [
 ];
 
 export function auditDomainVariant(variant, store) {
+  const text = s => typeof s === 'string' && s.trim().length > 0;
+  const unique = list => Array.isArray(list) && list.every(x => text(x?.id)) && new Set(list.map(x => x.id)).size === list.length;
+  if (!unique(store?.facts) || !store.facts.length || !store.facts.every(f => unique(f.details ?? []))) {
+    return [{ path: 'store.facts', rule: 'invalid-store', label: '需要可定位的资料', matched: 'facts',
+      hint: '为每组资料和组内明细提供唯一 ID。' }];
+  }
+  const present = items => Array.isArray(items) && items.length > 0;
+  if (!text(variant?.headline) || !present(variant.sections) || !variant.sections.every(section =>
+    present(section?.entries) && section.entries.every(entry => present(entry?.bullets)
+      && entry.bullets.every(b => text(b?.text) && text(b.detailId))))) {
+    return [{ path: 'variant.sections', rule: 'invalid-sections', label: '交付稿缺少正文或出处', matched: 'sections',
+      hint: '填写标题、段落、条目和带 detailId 的要点。' }];
+  }
+  if (variant.highlight?.metrics != null && (!Array.isArray(variant.highlight.metrics)
+      || !variant.highlight.metrics.every(m => text(m?.label) && (text(m.value) || Number.isFinite(m.value))))) {
+    return [{ path: 'variant.highlight.metrics', rule: 'invalid-metrics', label: '检查摘要指标', matched: 'metrics',
+      hint: '每项指标需包含数值和标题。' }];
+  }
   return auditVariantAgainstStore(variant, store, { customChecks: domainChecks });
 }
 
@@ -68,12 +86,41 @@ export function compileDeliverable(store, variant) {
 
 export function renderDeliverableHtml(compiled, jsonBytes) {
   const b64 = Buffer.from(jsonBytes).toString('base64');
-  return `<!doctype html><html lang="${escapeHtml(compiled.language)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(compiled.edition)} · ${escapeHtml(compiled.title)}</title>
-<style>:root{font:15px/1.6 system-ui,sans-serif;background:#f4f4f5;color:#09090b}body{margin:0;padding:32px 16px 88px}.sheet{max-width:52rem;margin:auto;background:#fff;padding:32px;border:1px solid #d4d4d8}h1{margin:0 0 8px}.hl{border:1.5px solid #09090b;padding:12px 16px;margin:16px 0;background:#fafafa}.actions{position:fixed;right:18px;bottom:18px}.actions a{background:#09090b;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:650}</style></head>
-<body><main class="sheet"><h1>${escapeHtml(compiled.title)} · ${escapeHtml(compiled.edition)}</h1><p><strong>${escapeHtml(compiled.headline)}</strong></p><p>${escapeHtml(compiled.summary)}</p>
-<div class="hl"><p>${escapeHtml(compiled.highlight.caption)}</p></div>
-${compiled.sections.map((s) => `<section><h2>${escapeHtml(s.title)}</h2>${s.entries.map((e) => `<article data-fact-id="${escapeHtml(e.id)}"><h3>${escapeHtml(e.title)}</h3><p>${escapeHtml(e.subtitle)}</p><ul>${e.bullets.map((b) => `<li>${escapeHtml(b.text)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('')}
-</main><div class="actions"><a id="dl" download="${escapeHtml(compiled.target.scene)}-${escapeHtml(compiled.language)}.json">Download JSON</a></div>
+  const h = escapeHtml;
+  const en = compiled.language === 'en';
+  const { title, edition, headline, summary, highlight, sections, target } = compiled;
+  const metrics = (highlight.metrics ?? []).map(m =>
+    `<div><dt>${h(m.label)}</dt><dd>${h(m.value)}</dd></div>`).join('');
+  const articles = sections.map(section => `<section><h2>${h(section.title)}</h2>${section.entries.map(e =>
+    `<article data-fact-id="${h(e.id)}"><h3>${h(e.title)}</h3>
+    <p>${h(e.subtitle)}</p><ul>${e.bullets.map(b =>
+      `<li data-detail-id="${h(b.detailId)}">${h(b.text)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('');
+  return `<!doctype html>
+<html lang="${h(compiled.language)}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${h(edition)} · ${h(title)}</title>
+<style>
+*{box-sizing:border-box} html{font:17px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;color:#122f37;background:#f1f5f4}
+body{margin:0;padding:clamp(10px,4vw,60px)} main{max-width:50rem;margin:auto;background:white;padding:clamp(18px,5vw,64px);border-top:6px solid #10635e;overflow-wrap:anywhere}
+header,dl{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+header{padding-bottom:1em;border-bottom:1px solid #b9ccce;line-height:1.45}
+header a{padding:7px 13px;background:#124842;color:white;text-underline-offset:3px;font-size:.93rem}
+h1,h2,h3,p,dd,dl{margin:0}h1{font:600 clamp(1.78rem,4.1vw,2.6rem)/1.23 Georgia,"SimSun",serif;margin:.84em 0 .4em;text-wrap:balance}
+aside{margin:1.4em 0;border-inline-start:4px solid #d35e3c;padding:.8em 1em;background:#f2f7f6}
+dl{margin-top:.65em;justify-content:flex-start}dl:empty{display:none}dl>div{display:flex;flex-direction:column-reverse}
+dt{font-size:.93em}dd{font:bold 2.1rem/1.2 Georgia,serif;color:#0b5752}h2{font-size:1.3em}
+article{padding:1em 0;margin-top:1em;border-top:1px solid #b9ccce;break-inside:avoid}
+h3{font-size:1.1em} article p{color:#365a62}ul{margin:.5em 0 0;padding-left:1.28em}li+li{margin-top:.36em}li::marker{color:#b84625}
+@media print{html{font-size:11pt;background:white}body,main{padding:0}header a{display:none}h1{font-size:20pt}h2{break-after:avoid}}
+</style></head><body><main>
+<header><strong>${h(title)} / ${h(edition)}</strong>
+<a id="dl" download="${h(target.scene || target.role)}-${h(compiled.language)}.json">${en ? 'Download JSON' : '下载本页 JSON'}</a></header>
+<h1>${h(headline)}</h1><p>${h(summary)}</p>
+<aside><p>${h(highlight.caption)}</p><dl>${metrics}</dl></aside>
+${articles}</main>
 <script id="raw-json" type="application/octet-stream">${b64}</script>
-<script>const bytes=Uint8Array.from(atob(document.getElementById('raw-json').textContent),c=>c.charCodeAt(0));document.getElementById('dl').href=URL.createObjectURL(new Blob([bytes],{type:'application/json'}));</script></body></html>\n`;
+<script>
+const bytes=Uint8Array.from(atob(document.getElementById('raw-json').textContent),c=>c.charCodeAt(0));
+document.getElementById('dl').href=URL.createObjectURL(new Blob([bytes],{type:'application/json'}));
+</script></body></html>\n`;
 }

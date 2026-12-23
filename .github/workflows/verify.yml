@@ -1,0 +1,27 @@
+name: Verify evidence and publication
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the offline examples, source links and local Git fixture
+        run: |
+          node --version
+          node --check scripts/check-site.mjs
+          node scripts/audit.mjs
+          node scripts/acceptance.mjs
+          node scripts/build.mjs
+          node --test
+          node scripts/case-lab.mjs browser | node --check
+          node tools/reuse.mjs list
+          node tools/reuse.mjs show harbor

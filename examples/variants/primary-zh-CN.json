@@ -4,50 +4,52 @@
   "target": {
     "scene": "executive-delivery"
   },
-  "edition": "决策交付视图",
-  "headline": "以稳定证据锚点与自动化门禁驱动「阈值政企数实情报自治套件」高确定性交付",
-  "summary": "聚焦核心结论可核验性与端到端审计闭环，直接服务外部评审与正式交付。",
+  "edition": "编辑简报",
+  "headline": "青岬上半年零部件货值增长 25%",
+  "summary": "模拟案例 · 青岬、蓝湾、政策与数字均为虚构。两期均统计全部市场，金额单位为百万元。",
   "highlight": {
     "factId": "core-pipeline",
-    "caption": "全链路零外部依赖，单次编译同步完成溯源核验与指纹签名",
+    "caption": "2026 年上半年，青岬货值从上年同期的 120 增至 150。",
     "metrics": [
       {
-        "value": "100%",
-        "label": "稳定 ID 溯源覆盖"
+        "value": "+30",
+        "label": "货值增量（百万元）"
       },
       {
-        "value": "0",
-        "label": "外部运行时依赖"
+        "value": "+21",
+        "label": "公布同比变化（百分点）"
       }
     ]
   },
   "sections": [
     {
-      "title": "核心交付机制",
+      "title": "发稿前核对这两处",
       "entries": [
         {
           "factId": "core-pipeline",
-          "subtitle": "面向外部评审的高置信度编译底座",
+          "subtitle": "将增量除以上年同期货值。",
           "bullets": [
             {
               "detailId": "traceability",
-              "text": "将分散材料重构为带稳定 factId/detailId 锚点的结构化资产，消除跨轮次失真。"
+              "text": "(150 − 120) ÷ 120 = 25%。分母是 2025 年上半年全部市场的零部件货值。"
             },
             {
               "detailId": "gate-check",
-              "text": "内置可执行门禁在导出前拦截断链引用、弱化措辞与底稿照搬。"
+              "text": "本期公布同比 25%，上年同期为 4%。比较两个增速时写“上升 21 个百分点”。"
             }
-          ]
+          ],
+          "title": "增长率怎么算"
         },
         {
           "factId": "receipt-handoff",
-          "subtitle": "可独立复核的交付凭证",
+          "subtitle": "订单统计有单独的分母。",
           "bullets": [
             {
               "detailId": "hash-verify",
-              "text": "随成品同步签发含字节长度与 SHA-256 摘要的 receipt.json，确保交付件可独立验真。"
+              "text": "蓝湾有 14 百万元订单落入模拟附件 A，占该市场订单的 14%。要写全市场同比，还需补齐两期货值。"
             }
-          ]
+          ],
+          "title": "蓝湾能写什么"
         }
       ]
     }

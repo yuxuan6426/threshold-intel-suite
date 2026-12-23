@@ -26,7 +26,10 @@
       ]
     },
     "model": {
-      "engines": ["matlab", "python"],
+      "engines": [
+        "matlab",
+        "python"
+      ],
       "matlabIsolation": "temp-sandbox",
       "baselineHashAlgorithm": "sha256",
       "subThresholdPoolEnabled": true
@@ -34,17 +37,20 @@
     "synthesize": {
       "newsProvider": "bocha-web-search",
       "fallbackToLocalSeed": true,
-      "prebakedQaCardCount": 24,
+      "prebakedQaCardCount": 25,
       "streamingGatewayFallback": "prebaked-cards"
     },
     "publish": {
       "effectiveChangeGate": true,
-      "excludeFieldsFromHash": ["built_at", "snapshot.verified_at"],
+      "excludeFieldsFromHash": [
+        "built_at",
+        "snapshot.verified_at"
+      ],
       "targets": {
         "githubPages": {
           "repo": "https://github.com/<owner>/<cleanroom-repo>.git",
-          "branch": "main",
-          "repoOverlayDir": "templates/cockpit-repo"
+          "branch": "gh-pages",
+          "manifest": "configs/cleanroom-policy.example.json"
         },
         "tencentCloud": {
           "runtime": "Nodejs18.15",

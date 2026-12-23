@@ -32,7 +32,7 @@ export async function writePublicFile(root, file, bytes) {
   await writeFile(path, bytes);
 }
 
-export async function assertPublicTree(root, manifest) {
+export async function assertPublicTree(root, manifest, { allowPartial = false } = {}) {
   const pending = new Set(manifest);
   async function walk(dir, prefix = '') {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -42,7 +42,7 @@ export async function assertPublicTree(root, manifest) {
       const file = prefix + entry.name;
       if (entry.isDirectory() && manifest.some((name) => name.startsWith(file + '/'))) {
         await walk(join(dir, entry.name), file + '/');
-      } else if (!entry.isFile() || !pending.delete(file)) {
+      } else if (!entry.isFile() || (await lstat(join(dir, entry.name))).nlink !== 1 || !pending.delete(file)) {
         throw new Error('Unexpected unmanifested release entry: ' + file);
       }
     }
@@ -52,7 +52,7 @@ export async function assertPublicTree(root, manifest) {
     throw new Error('Invalid release root directory: ' + root);
   }
   await walk(root);
-  if (pending.size) {
+  if (!allowPartial && pending.size) {
     throw new Error('Missing declared release files: ' + [...pending].join(', '));
   }
 }

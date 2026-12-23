@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, stat, lstat } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
 import { readJsonOrDefault, writeJson } from './workspace-pointer.mjs';
 
@@ -80,9 +80,31 @@ export async function verifyUpstreamReceipt(receiptPath, { workspaceRoot, requir
     }
   }
 
-  for (const output of receipt.outputs ?? []) {
+  if (!Array.isArray(receipt.outputs) || receipt.outputs.length === 0) {
+    issues.push('回执需列出至少一个输出文件。');
+    return { ok: false, receipt, issues };
+  }
+  const seen = new Set();
+  for (const output of receipt.outputs) {
+    if (typeof output?.path !== 'string' || !output.path.trim()
+        || !Number.isSafeInteger(output.bytes) || output.bytes < 0
+        || typeof output.sha256 !== 'string' || !/^[0-9a-f]{64}$/u.test(output.sha256)) {
+      issues.push('回执中有不完整的文件记录。');
+      continue;
+    }
     const absPath = resolve(baseDir, output.path);
+    const id = process.platform === 'win32' ? absPath.toLowerCase() : absPath;
+    if (seen.has(id)) {
+      issues.push('回执中有重复文件。');
+      continue;
+    }
+    seen.add(id);
     try {
+      const file = await lstat(absPath);
+      if (!file.isFile() || file.isSymbolicLink()) {
+        issues.push('产物应为普通文件。');
+        continue;
+      }
       const digest = await sha256File(absPath);
       if (digest.sha256 !== output.sha256 || digest.bytes !== output.bytes) {
         issues.push(`产物指纹不匹配（疑似被篡改或未同步更新）：${output.path}`);

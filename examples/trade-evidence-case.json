@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "synthetic": true,
   "question": "青岬和蓝湾 2025 年上半年及 2026 年上半年零部件货值怎么变？",
   "asOf": "2026-12-10",
   "periods": [
@@ -39,7 +40,7 @@
       "period": "2025-H1",
       "measure": "零部件货值",
       "unit": "百万元",
-      "scope": "同口径示例",
+      "scope": "全部市场",
       "value": 120,
       "yoy": 4,
       "source": "fixture-trade"
@@ -49,7 +50,7 @@
       "period": "2026-H1",
       "measure": "零部件货值",
       "unit": "百万元",
-      "scope": "同口径示例",
+      "scope": "全部市场",
       "value": 150,
       "yoy": 25,
       "source": "fixture-trade"
@@ -115,7 +116,7 @@
           "level": "city",
           "market": "模拟市场",
           "policyScope": "模拟附件 A",
-          "scope": "同口径示例",
+          "scope": "模拟市场零部件订单",
           "measure": "零部件货值",
           "unit": "百万元",
           "source": "fixture-trade",
@@ -123,8 +124,8 @@
           "value": 10,
           "denominator": 100,
           "denominatorSource": "fixture-trade",
-          "denominatorLocator": "模拟表 · 分母行",
-          "denominatorScope": "同口径示例"
+          "denominatorLocator": "模拟表 · 分母行 · 青岬模拟市场订单合计",
+          "denominatorScope": "模拟市场零部件订单"
         },
         {
           "region": "蓝湾",
@@ -132,7 +133,7 @@
           "level": "city",
           "market": "模拟市场",
           "policyScope": "模拟附件 A",
-          "scope": "同口径示例",
+          "scope": "模拟市场零部件订单",
           "measure": "零部件货值",
           "unit": "百万元",
           "source": "fixture-trade",
@@ -140,8 +141,8 @@
           "value": 14,
           "denominator": 100,
           "denominatorSource": "fixture-trade",
-          "denominatorLocator": "模拟表 · 分母行",
-          "denominatorScope": "同口径示例"
+          "denominatorLocator": "模拟表 · 分母行 · 蓝湾模拟市场订单合计",
+          "denominatorScope": "模拟市场零部件订单"
         }
       ]
     }

@@ -6,6 +6,8 @@ license: Apache-2.0
 
 # Data Gatekeeper (`ingest` Stage)
 
+This stage needs an authorized production project. See [separate prerequisites](../../references/en/workflow.md) or use the [standalone example](../../references/en/evidence.md).
+
 Stage 1 sub-skill of **Threshold Intelligence Suite (ASC v1.1)**. Transforms raw, noisy open-data catalogs into a verified local vault without leaking source payloads outside the workstation.
 
 ## Capabilities

@@ -1,4 +1,4 @@
-import { mkdir, readdir, rm, stat } from 'node:fs/promises';
+import { lstat, mkdir, readdir, realpath, rmdir, stat, unlink } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { consolidateGrowthInbox, initGrowthInbox } from './growth-ledger.mjs';
 import { defaultHarnessRoots, mountHarnessLinks, verifyHarnessLinks } from './harness-linker.mjs';
@@ -7,6 +7,13 @@ import { defaultPointerPath, linkWorkspace, readJsonOrDefault, writeJson } from 
 
 async function pruneExpiredFiles(dirPath, maxAgeMs) {
   let removedCount = 0;
+  const folder = await lstat(dirPath).catch(err => {
+    if (err.code !== 'ENOENT') throw err;
+  });
+  if (!folder) return 0;
+  if (!folder.isDirectory() || folder.isSymbolicLink() || await realpath(dirPath) !== dirPath) {
+    throw new Error('Use a direct local cache directory.');
+  }
   const entries = await readdir(dirPath, { withFileTypes: true }).catch((err) => {
     if (err.code === 'ENOENT') return [];
     throw err;
@@ -16,12 +23,13 @@ async function pruneExpiredFiles(dirPath, maxAgeMs) {
     const fullPath = join(dirPath, entry.name);
     if (entry.isDirectory()) {
       removedCount += await pruneExpiredFiles(fullPath, maxAgeMs);
-      const remaining = await readdir(fullPath).catch(() => []);
-      if (remaining.length === 0) await rm(fullPath, { recursive: true, force: true });
-    } else {
-      const info = await stat(fullPath);
-      if (now - info.mtimeMs >= maxAgeMs) {
-        await rm(fullPath, { force: true });
+      await rmdir(fullPath).catch(err => {
+        if (!['ENOTEMPTY','ENOENT','EEXIST'].includes(err.code)) throw err;
+      });
+    } else if (entry.isFile()) {
+      const info = await lstat(fullPath);
+      if (info.isFile() && info.nlink === 1 && now - info.mtimeMs >= maxAgeMs) {
+        await unlink(fullPath);
         removedCount += 1;
       }
     }
@@ -47,13 +55,13 @@ export async function runCellPulse({
   auditRunner,
   trigger = 'manual',
 }) {
+  if (!Number.isFinite(ttlDays) || ttlDays <= 0) throw new Error('Use a positive cache lifetime.');
   const root = resolve(workspaceRoot);
   const pulsedAt = new Date().toISOString();
   const healed = [];
 
-  // 1. Verify / heal workspace pointer
+  // 1. Resolve the pointer. Change it only after checking the selected installations.
   const effectivePointer = pointerFile ? resolve(pointerFile) : defaultPointerPath(slug);
-  await linkWorkspace({ slug, workspace: root, pointerFile: effectivePointer });
 
   // 2. Verify / heal thin forwarding SKILL.md across Harnesses
   const linkCheck = await verifyHarnessLinks({
@@ -77,12 +85,13 @@ export async function runCellPulse({
       license,
       workspaceRoot: root,
       harnesses: driftedHarnesses,
-      cleanLegacyCopies: true,
     });
     for (const item of mounted.mounted) {
       healed.push(`harness:${item.harness}`);
     }
   }
+
+  await linkWorkspace({ slug, workspace: root, pointerFile: effectivePointer });
 
   // 3. Prune expired temporary intake / staging caches
   const maxAgeMs = Math.max(0, ttlDays) * 24 * 60 * 60 * 1000;
@@ -132,7 +141,7 @@ export async function runCellPulse({
     auditIssues = res.issues ?? [];
   }
 
-  // 6. Write pulse report & signed receipt
+  // 6. Write the report and file digests
   const pulseDir = join(root, 'private', 'pulse');
   await mkdir(pulseDir, { recursive: true });
   const status = !auditPassed
@@ -179,7 +188,7 @@ export async function runCellPulse({
     checks: {
       auditPassed,
       linksAligned: autoHealLinks ? true : linkCheck.ok,
-      autoDreamCompleted: true,
+      autoDreamCompleted: Boolean(autoDream),
     },
     createdAt: pulsedAt,
   });

@@ -4,8 +4,8 @@
   "cell": "threshold-intel-suite",
   "meta": {
     "title": {
-      "zh-CN": "阈值政企数实情报自治套件",
-      "en": "Threshold"
+      "zh-CN": "阈值 · 港口观察",
+      "en": "Threshold · Port notes"
     },
     "version": "1.0.0"
   },
@@ -14,30 +14,30 @@
       "id": "core-pipeline",
       "category": "architecture",
       "title": {
-        "zh-CN": "原子证据归档与确定性编排链路",
-        "en": "Atomic Evidence Archive & Deterministic Pipeline"
+        "zh-CN": "两期货值",
+        "en": "Cargo value over time"
       },
       "subtitle": {
-        "zh-CN": "稳定 ID 映射与零幻觉编译",
-        "en": "Stable ID Mapping & Zero-Hallucination Compilation"
+        "zh-CN": "青岬 · 全部市场",
+        "en": "Qingjia · all markets"
       },
       "badge": {
-        "zh-CN": "核心机制",
-        "en": "Core Mechanism"
+        "zh-CN": "模拟贸易数据",
+        "en": "Fictional trade data"
       },
       "details": [
         {
           "id": "traceability",
           "text": {
-            "zh-CN": "原始记录按稳定 factId 与 detailId 切分为独立证据节点，支撑跨场景按需抽取。",
-            "en": "Raw records are decomposed into stable factId and detailId nodes for multi-target projection."
+            "zh-CN": "青岬的零部件货值，2025 年上半年为 120 百万元，2026 年同期为 150 百万元。两期公布同比为 4% 和 25%。",
+            "en": "Qingjia recorded 120 million yuan in H1 2025 and 150 million in H1 2026. The two published annual rates were 4% and 25%."
           }
         },
         {
           "id": "gate-check",
           "text": {
-            "zh-CN": "每次交付前通过自动化审计脚本核验溯源完整性、表达强度与目标差异度。",
-            "en": "Automated pre-export audit scripts verify ID provenance, phrasing strength, and target differentiation."
+            "zh-CN": "用相同单位与市场范围的两期货值求差额和变化率，公布同比之差按百分点计。蓝湾缺两期实际读数。",
+            "en": "The values share one unit and market scope. A difference in reported growth rates uses percentage points. Lanwan lacks both all-market readings."
           }
         }
       ]
@@ -46,30 +46,30 @@
       "id": "receipt-handoff",
       "category": "integration",
       "title": {
-        "zh-CN": "脉搏做梦沉淀与 SHA-256 回执交接",
-        "en": "Pulse Auto-Dream & SHA-256 Receipt Handoff"
+        "zh-CN": "复核与交接",
+        "en": "Handoff and review"
       },
       "subtitle": {
-        "zh-CN": "无中控轻耦合协作与自动反刍",
-        "en": "Brokerless Interop & Sleep-Time Consolidation"
+        "zh-CN": "保留原始输入与回执",
+        "en": "Keep the input and receipt"
       },
       "badge": {
-        "zh-CN": "自治节律",
-        "en": "Autonomous Rhythm"
+        "zh-CN": "文件复核",
+        "en": "File check"
       },
       "details": [
         {
           "id": "hash-verify",
           "text": {
-            "zh-CN": "上下游套件仅通过公开产物文件与携带 SHA-256 指纹的 receipt.json 交接并校真。",
-            "en": "Upstream and downstream cells exchange deliverables strictly through SHA-256 verified receipt.json manifests."
+            "zh-CN": "脚本在回执中记录 evidence.json 和 decision-brief.md 的长度与 SHA-256。两市模拟订单覆盖额为 10 和 14 百万元，分母各 100 百万元。",
+            "en": "The receipt records byte counts and SHA-256 for evidence.json and decision-brief.md. Covered orders are 10 and 14 million yuan, each out of 100 million."
           }
         },
         {
           "id": "snapshot-rollback",
           "text": {
-            "zh-CN": "脉搏做梦在后台去重并带 previousSnapshot 快照自动合并新记录，支持单条指令无损恢复。",
-            "en": "Pulse Auto-Dream deduplicates and merges staged records with previousSnapshot backups for single-command rollback."
+            "zh-CN": "保留原输入和上一轮交付文件。变更后选新目录导出，再核对回执并对照两次输出。",
+            "en": "Preserve the previous set, write the next run to a separate directory and check the receipt before reviewing changes."
           }
         }
       ]

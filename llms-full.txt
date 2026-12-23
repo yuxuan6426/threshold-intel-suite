@@ -1,0 +1,105 @@
+# threshold-intel-suite
+
+> Qingjia’s cargo value rose from 120 to 150 million yuan, up 25%. Its reported growth rate went from 4% to 25%, a rise of 21 percentage points. Follow the fictional figures to their source rows and produce a brief with citations.
+
+- [Repository](https://github.com/yuxuan6426/threshold-intel-suite)
+- [中英文任务指南](https://yuxuan6426.github.io/threshold-intel-suite/)
+- [English guide](https://yuxuan6426.github.io/threshold-intel-suite/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/threshold-intel-suite/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/threshold-intel-suite/agent.json)
+- [Extended context](https://yuxuan6426.github.io/threshold-intel-suite/llms-full.txt)
+
+青岬的零部件货值从 120 增到 150 百万元，增长 25%。两期公布的同比增速从 4% 升到 25%，相差 21 个百分点。用同一组模拟资料核对分母、追到原始行，再生成一份带出处的简报。
+
+Node.js 22.13+ · node tools/reuse.mjs list · node tools/reuse.mjs show harbor
+标明模拟性质，区分货值、增速与百分点。注明范围、单位和期间，缺失项留空。 Label the case fictional. Distinguish amounts, growth rates and percentage points. State scope, unit and periods. Leave missing values blank.
+
+## harbor · 25% 和 21 个百分点 / 25% vs 21 percentage points
+
+[examples/trade-evidence-case.json](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/examples/trade-evidence-case.json#L44)
+node tools/reuse.mjs show harbor
+青岬两期全部市场货值为 120、150 百万元，公布同比为 4%、25%。 Qingjia’s all-market readings are 120 and 150 million yuan. The reported year-on-year rates are 4% and 25%.
+增量 30 百万元，增长 25%，公布同比上升 21 个百分点。 Up 30 million yuan or 25%. Reported growth rose 21 percentage points.
+
+## lanwan · 蓝湾为何没有同比 / Why Lanwan has no growth figure
+
+[src/kernel/evidence-analysis.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/src/kernel/evidence-analysis.mjs#L86)
+node tools/reuse.mjs show lanwan
+目录列出两地候选表。全部市场资料只有青岬两行。 The catalogue names both ports. Only Qingjia has all-market observations.
+蓝湾为 missing-pair，缺 2025-H1 和 2026-H1 的全部市场货值。 Lanwan is missing-pair. The 2025-H1 and 2026-H1 values for all markets are absent.
+
+## orders · 14% 的分母在哪一行 / Find the denominator for 14%
+
+[examples/trade-evidence-case.json](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/examples/trade-evidence-case.json#L144)
+node tools/reuse.mjs show orders
+蓝湾在模拟附件 A 范围内有 14 百万元订单，同一市场合计 100 百万元。 Lanwan has 14 million yuan of covered orders out of 100 million in the same market.
+2026-H1 模拟市场订单，14 ÷ 100 = 14%。分母行是蓝湾模拟市场订单合计。 In 2026-H1 the fictional market share is 14 ÷ 100 = 14%. The locator is 蓝湾模拟市场订单合计.
+
+## revised · 统计范围改变 / When coverage changes
+
+[src/kernel/scenarios.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/src/kernel/scenarios.mjs#L24)
+node tools/reuse.mjs show revised
+本期改为直销市场，上期仍为全部市场。 The new period covers direct sales. The base covers all markets.
+scope-review。先取得口径相同的两期金额，再报告增长率。 The result is scope-review. Obtain two readings on the same basis before reporting growth.
+
+## zero · 基期是零，还能算什么 / What a zero base permits
+
+[src/kernel/evidence-analysis.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/src/kernel/evidence-analysis.mjs#L77)
+node tools/reuse.mjs show zero
+青岬起点改为零，本期金额仍为 150 百万元。 Set Qingjia’s first value to zero and keep 150 million yuan in the second period.
+差额 150 百万元。增长率和公布同比差均为 null。 The difference is 150 million yuan. Both growth and the reported rate difference are null.
+
+## missing · 只缺本期读数 / One period missing
+
+[src/kernel/scenarios.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/src/kernel/scenarios.mjs#L32)
+node tools/reuse.mjs show missing
+移除青岬本期读数，保留 2025-H1。 Keep only Qingjia’s observation for 2025-H1.
+青岬为 missing-period，需补 2026-H1。蓝湾仍缺两期。 Qingjia is missing-period for 2026-H1. Lanwan still needs both readings.
+
+## no-denominator · 只有金额，没有分母 / Amount without a total
+
+[src/kernel/scenarios.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/src/kernel/scenarios.mjs#L34)
+node tools/reuse.mjs show no-denominator
+保留蓝湾覆盖额，移除分母及出处。 Keep Lanwan’s covered amount and remove the denominator and its reference.
+保留 14 百万元，share 为 null。需补同口径订单总额与出处。 Keep 14 million yuan. Share is null until a matching total and its source can be cited.
+
+## one-city · 蓝湾资料不全 / One city with complete records
+
+[src/kernel/scenarios.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/src/kernel/scenarios.mjs#L36)
+node tools/reuse.mjs show one-city
+模拟政策下，蓝湾订单记录缺项。 Lanwan has incomplete order records for this policy.
+只列青岬。蓝湾进入待补项。 Only Qingjia qualifies. Lanwan remains a gap.
+
+## province · 只到省一级 / Province-level evidence
+
+[src/kernel/scenarios.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/src/kernel/scenarios.mjs#L39)
+node tools/reuse.mjs show province
+把两市资料换成独立的省级模拟记录。 Replace the city rows with a separate fictional provincial observation.
+南帆省 33 ÷ 300 = 11%。无法由此拆分两市。 Nanfan Province has 33 ÷ 300 = 11%. This cannot be allocated to individual ports.
+
+## checklist · 只有条款时怎么写 / When only the policy is available
+
+[src/kernel/scenarios.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/src/kernel/scenarios.mjs#L44)
+node tools/reuse.mjs show checklist
+保留模拟条款和核查动作，移走订单明细。 Keep the fictional policy and actions. Remove the order details.
+checklist。按产品类型与买方市场核实订单，待补联合明细。 Checklist only. Match orders to product types and buyer markets, then obtain joint coverage.
+
+## inactive · 失效日期算当天吗 / On the policy end date
+
+[src/kernel/evidence-analysis.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/src/kernel/evidence-analysis.mjs#L104)
+node tools/reuse.mjs show inactive
+模拟条款的结束日恰好等于复核日。 The end date equals the date under review.
+结束日不计入，selected 为 null。此规则属于本示例。 The end date is exclusive. The selected policy is null under this example’s convention.
+
+## receipt · 核对两份输出 / Check both outputs
+
+[scripts/evidence.mjs](https://github.com/yuxuan6426/threshold-intel-suite/blob/main/scripts/evidence.mjs#L22)
+node tools/reuse.mjs show receipt
+导出会写入两份结果与一个 receipt.json。 An export produces two artifacts and a receipt.json file.
+--verify 指向结果目录，核对 evidence.json 和 decision-brief.md 的长度及 SHA-256。 Use --verify on the result directory to check byte counts and SHA-256 for evidence.json and decision-brief.md.
+
+青岬、蓝湾、南帆省、金额、条款与 example.org 链接均为虚构。输入取自 examples/trade-evidence-case.json，情景变更记录在 src/kernel/scenarios.mjs。页面和命令行使用同一个核算模块。 Qingjia, Lanwan, Nanfan Province, the figures, laws and example.org references are fictional. The lab uses examples/trade-evidence-case.json and the variations in src/kernel/scenarios.mjs. The page and CLI share the calculation code.
+
+试算在浏览器内完成。来源链接只检查格式，文件回执只核对内容是否一致。使用自己的材料时，请核实原文、口径和适用日期。生产数字报需另备授权数据和生产脚本。 The lab runs in your browser. Source links receive a format check. Receipts compare file bytes. Confirm the original documents, scope and effective dates yourself. Producing the newspaper requires separate authorized data and production scripts.
+
+代码按 Apache-2.0 许可，沿用 Skill Cell Kit 的贡献说明。外部刊物与所引数据适用各自的使用条款。 The software uses Apache-2.0 with attribution to Skill Cell Kit. The newspaper and its data retain their respective terms.

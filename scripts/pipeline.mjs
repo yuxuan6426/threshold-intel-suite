@@ -8,25 +8,59 @@
  * project layout (only the documented tool fallbacks are probed).
  */
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { tmpdir } from 'node:os';
+import { PAGES_BRANCH, checkTarget, copyReader, effectiveContentRevision, managedDirectory, publishGithubPages, readerFiles } from './publication.mjs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    'project-root': { type: 'string' },
+    target: { type: 'string' },
+    repo: { type: 'string' },
+    branch: { type: 'string' },
+    'out-dir': { type: 'string' },
+    'dry-run': { type: 'boolean', default: false },
+    force: { type: 'boolean', default: false },
+    online: { type: 'boolean', default: false },
+    'with-matlab': { type: 'boolean', default: false },
+    'publish-target': { type: 'string' },
+    help: { type: 'boolean', short: 'h', default: false },
+  },
+});
+
 const SUITE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const PROJECT_ROOT = resolve(SUITE_ROOT, '..', '..');
+const PROJECT_ROOT = values['project-root'] ? resolve(values['project-root'])
+  : basename(dirname(SUITE_ROOT)) === 'suites' ? resolve(SUITE_ROOT, '..', '..') : SUITE_ROOT;
+const buildScripts = ['build.py', 'fonts.py', 'audit_numbers.py', 'audit_cleanroom.py'];
+const production = [...buildScripts, 'refresh.py', 'mine_hzdata.py'];
+function missingScripts(files) {
+  return files.filter(f => !statSync(join(PROJECT_ROOT, 'scripts', f), { throwIfNoEntry: false })?.isFile());
+}
+function verifyProject(command) {
+  const scripts = {
+    ingest: ['refresh.py'], model: ['mine_hzdata.py'], synthesize: ['mine_hzdata.py'],
+    'build-cleanroom': buildScripts, publish: buildScripts, run: production,
+  };
+  if (!Object.hasOwn(scripts, command)) throw new Error('Unknown subcommand: ' + command);
+  const needed = scripts[command].slice();
+  if (values.online && ['run', 'synthesize'].includes(command)) needed.push('refresh_bocha_seed.py');
+  const missing = missingScripts(needed);
+  if (missing.length) {
+    throw new Error('Select a production project with --project-root. Missing scripts: ' + missing.join(', ')
+      + '. For the included example run node scripts/check-evidence.mjs.');
+  }
+}
 const LOCAL_DIR = join(PROJECT_ROOT, '.local');
 const DOCS_DIR = join(PROJECT_ROOT, 'docs');
 const CLEANROOM_DIR = join(LOCAL_DIR, 'cleanroom-dist');
-const REPO_OVERLAY_DIR = join(SUITE_ROOT, 'templates', 'cockpit-repo');
 const SCF_DIR = join(LOCAL_DIR, 'tencent-scf-bundle');
 const PUBLISH_STATE = join(LOCAL_DIR, 'publish-state.json');
 const MANIFEST_PATH = join(DOCS_DIR, 'data', 'manifest.json');
 
 const DEFAULT_REPO = 'https://github.com/yuxuan6426/threshold-cockpit.git';
-const DEFAULT_BRANCH = 'main';
 const GIT_NAME = '缪雨轩';
 const GIT_EMAIL = 'yuxuan6426@foxmail.com';
 const DEFAULT_AGENT_HARNESS = 'scheduled automation';
@@ -150,44 +184,15 @@ function run(cmd, args, opts = {}) {
 function readJson(path, fallback) {
   try {
     return JSON.parse(readFileSync(path, 'utf8'));
-  } catch (_) {
-    return fallback;
+  } catch (error) {
+    if (error.code === 'ENOENT') return fallback;
+    throw error;
   }
 }
 
 function currentRevision() {
   const manifest = readJson(MANIFEST_PATH, {});
   return manifest.revision || '';
-}
-
-function effectiveContentRevision(root = CLEANROOM_DIR) {
-  const hash = createHash('sha256');
-  const visit = (dir, prefix = '') => {
-    for (const name of readdirSync(dir).sort()) {
-      const path = join(dir, name);
-      const relative = prefix ? prefix + '/' + name : name;
-      const info = statSync(path);
-      if (info.isDirectory()) visit(path, relative);
-      else {
-        const content = readFileSync(path);
-        let stableContent = content;
-        if (relative === 'data/manifest.json') {
-          const manifest = JSON.parse(content.toString('utf8'));
-          delete manifest.built_at;
-          if (manifest.snapshot) delete manifest.snapshot.verified_at;
-          stableContent = Buffer.from(JSON.stringify(manifest));
-        }
-        hash.update(relative + '\0');
-        hash.update(stableContent);
-        hash.update('\0');
-      }
-    }
-  };
-  visit(root);
-  if (existsSync(REPO_OVERLAY_DIR)) {
-    visit(REPO_OVERLAY_DIR, '__repo_overlay__');
-  }
-  return hash.digest('hex');
 }
 
 function readPublishState() {
@@ -200,9 +205,8 @@ function writePublishState(state) {
 }
 
 function writeTencentBundle() {
-  rmSync(SCF_DIR, { recursive: true, force: true });
-  mkdirSync(join(SCF_DIR, 'public'), { recursive: true });
-  cpSync(CLEANROOM_DIR, join(SCF_DIR, 'public'), { recursive: true });
+  managedDirectory(SCF_DIR, ['index.js', 'serverless.yml', 'deploy-receipt.json', ...readerFiles.map(f => 'public/' + f)]);
+  copyReader(CLEANROOM_DIR, join(SCF_DIR, 'public'), { prepared: true, replace: true });
   writeFileSync(join(SCF_DIR, 'index.js'), SCF_INDEX_JS, 'utf8');
   writeFileSync(join(SCF_DIR, 'serverless.yml'), SCF_SERVERLESS_YML, 'utf8');
 }
@@ -213,15 +217,18 @@ function status() {
   const pythonExe = resolvePython();
   const matlabExe = resolveMatlab();
   const pythonProbe = spawnSync(pythonExe, ['--version'], { encoding: 'utf8' });
+  const missing = missingScripts(production);
   const summary = {
+    productionReady: missing.length === 0,
+    missingScripts: missing,
     suiteRoot: SUITE_ROOT,
     projectRoot: PROJECT_ROOT,
     pythonExe,
     pythonAvailable: pythonProbe.status === 0,
     matlabExe,
     matlabAvailable: Boolean(matlabExe),
-    currentRevision: currentRevision(),
-    publishState: readPublishState(),
+    currentRevision: missing.length ? '' : currentRevision(),
+    publishState: missing.length ? {} : readPublishState(),
   };
   process.stdout.write(JSON.stringify(summary, null, 2) + '\n');
   return summary;
@@ -248,7 +255,8 @@ function model(withMatlab) {
     else {
       log('model', 'running isolated MATLAB recomputation');
       mkdirSync(LOCAL_DIR, { recursive: true });
-      const workspace = mkdtempSync(join(LOCAL_DIR, 'matlab-run-'));
+      const parent = realpathSync(LOCAL_DIR);
+      const workspace = mkdtempSync(join(parent, 'matlab-run-'));
       try {
         const input = join(workspace, 'hzdata');
         cpSync(source, input, { recursive: true });
@@ -258,7 +266,7 @@ function model(withMatlab) {
         run(matlabExe, [...wait, '-batch', batch]);
         log('model', 'MATLAB verification passed');
       } finally {
-        rmSync(workspace, { recursive: true, force: true });
+        if (dirname(workspace) === parent && realpathSync(workspace) === workspace) rmSync(workspace, { recursive: true, force: true });
       }
     }
   }
@@ -268,7 +276,7 @@ function model(withMatlab) {
 
 function synthesize(online) {
   const py = resolvePython();
-  log('synthesize', 'refreshing Bocha news matching and the 24 executive Q&A cards');
+  log('synthesize', 'refreshing Bocha news matching and edition-specific Q&A cards');
   if (online) log('synthesize', run(py, ['scripts/refresh_bocha_seed.py']));
   return run(py, ['scripts/mine_hzdata.py']);
 }
@@ -280,13 +288,7 @@ function buildCleanroom() {
   log('cleanroom', 'packaging self-hosted font subsets');
   run(py, ['scripts/fonts.py']);
 
-  rmSync(CLEANROOM_DIR, { recursive: true, force: true });
-  mkdirSync(CLEANROOM_DIR, { recursive: true });
-  cpSync(DOCS_DIR, CLEANROOM_DIR, { recursive: true });
-  const publicManifestPath = join(CLEANROOM_DIR, 'data', 'manifest.json');
-  const publicManifest = readJson(publicManifestPath, {});
-  publicManifest.static_only = true;
-  writeFileSync(publicManifestPath, JSON.stringify(publicManifest, null, 2) + '\n', 'utf8');
+  copyReader(DOCS_DIR, CLEANROOM_DIR, { replace: true });
   log('cleanroom', 'copied docs/ to .local/cleanroom-dist/');
 
   log('cleanroom', 'number consistency gate');
@@ -310,41 +312,6 @@ function buildCleanroom() {
   return summary;
 }
 
-function publishGithubPages({ repo, branch, dryRun, revision }) {
-  const staging = mkdtempSync(join(tmpdir(), 'threshold-pages-'));
-  const ref = 'refs/heads/' + branch;
-  const git = (args) => run('git', args, { cwd: staging });
-  try {
-    git(['init', '-b', branch]);
-    git(['config', 'user.name', GIT_NAME]);
-    git(['config', 'user.email', GIT_EMAIL]);
-    const message = 'Publish Threshold intelligence cockpit (' + revision + ')\n\n' + commitAgentTrailers().join('\n');
-    const hasRemoteBranch = !dryRun && Boolean(git(['ls-remote', '--heads', repo, ref]));
-    if (hasRemoteBranch) {
-      git(['fetch', '--no-tags', repo, ref]);
-      // Read the public parent into the index without checking out any of its files.
-      git(['update-ref', 'HEAD', 'FETCH_HEAD']);
-      git(['read-tree', 'HEAD']);
-    }
-
-    cpSync(CLEANROOM_DIR, staging, { recursive: true });
-    if (existsSync(REPO_OVERLAY_DIR)) {
-      cpSync(REPO_OVERLAY_DIR, staging, { recursive: true });
-    }
-    writeFileSync(join(staging, '.nojekyll'), '', 'utf8');
-    git(['add', '-A']);
-    if (hasRemoteBranch && !git(['diff', '--cached', '--name-only'])) {
-      return { pushed: false, reason: 'already-current' };
-    }
-    git(['commit', '-m', message]);
-    if (dryRun) return { pushed: false, dryRun: true };
-    git(['push', repo, 'HEAD:' + ref]);
-    return { pushed: true, basedOnExistingBranch: hasRemoteBranch };
-  } finally {
-    rmSync(staging, { recursive: true, force: true });
-  }
-}
-
 function publishTencentCloud({ revision }) {
   writeTencentBundle();
   const receipt = {
@@ -365,18 +332,11 @@ function publishTencentCloud({ revision }) {
   return receipt;
 }
 
-function publishLocalDir({ outDir }) {
-  const dest = resolve(outDir);
-  rmSync(dest, { recursive: true, force: true });
-  mkdirSync(dest, { recursive: true });
-  cpSync(CLEANROOM_DIR, dest, { recursive: true });
-  return { dest };
-}
-
 function publish(values) {
   const target = values.target || 'github-pages';
   const repo = values.repo || DEFAULT_REPO;
-  const branch = values.branch || DEFAULT_BRANCH;
+  const branch = values.branch ?? PAGES_BRANCH;
+  checkTarget(target, repo, branch);
   const destination = target === 'github-pages'
     ? repo + '#' + branch
     : target === 'local-dir'
@@ -388,8 +348,14 @@ function publish(values) {
 
   // Rebuild first: manifest revisions omit presentation-only changes.
   buildCleanroom();
-  const revision = effectiveContentRevision();
-  if (previous === revision && !values.force && !values['dry-run']) {
+  const revision = effectiveContentRevision(CLEANROOM_DIR);
+  if (values['dry-run'] && target !== 'github-pages') {
+    const preview = { published: false, target, revision, dryRun: true };
+    process.stdout.write(JSON.stringify(preview) + '\n');
+    return preview;
+  }
+  if (target !== 'github-pages' && previous === revision && !values.force
+      && (target !== 'local-dir' || (existsSync(destination) && effectiveContentRevision(destination) === revision))) {
     const noop = { published: false, reason: 'no-effective-change', revision };
     process.stdout.write(JSON.stringify(noop) + '\n');
     return noop;
@@ -397,18 +363,19 @@ function publish(values) {
 
   let detail = {};
   if (target === 'github-pages') {
-    detail = publishGithubPages({ repo, branch, dryRun: Boolean(values['dry-run']), revision });
+    detail = publishGithubPages({ directory: CLEANROOM_DIR, repo, branch, dryRun: Boolean(values['dry-run']), revision,
+      name: GIT_NAME, email: GIT_EMAIL, trailers: commitAgentTrailers() });
   } else if (target === 'tencent-cloud') {
     detail = publishTencentCloud({ revision });
   } else if (target === 'local-dir') {
-    detail = publishLocalDir({ outDir: values['out-dir'] || join(LOCAL_DIR, 'published') });
+    detail = copyReader(CLEANROOM_DIR, destination, { prepared: true, previous });
   } else {
     throw new Error('Unsupported publish target: ' + target);
   }
 
   const published = target !== 'github-pages' || detail.pushed;
   const result = { published, target, revision, detail };
-  if (published || detail.reason === 'already-current') {
+  if (published || (detail.reason === 'already-current' && previous !== revision)) {
     state[targetKey] = { lastRevision: revision, publishedAt: new Date().toISOString() };
     writePublishState(state);
   }
@@ -418,32 +385,22 @@ function publish(values) {
 
 /* ------------------------------ entry ------------------------------ */
 
-const { values, positionals } = parseArgs({
-  allowPositionals: true,
-  options: {
-    target: { type: 'string' },
-    repo: { type: 'string' },
-    branch: { type: 'string' },
-    'out-dir': { type: 'string' },
-    'dry-run': { type: 'boolean', default: false },
-    force: { type: 'boolean', default: false },
-    online: { type: 'boolean', default: false },
-    'with-matlab': { type: 'boolean', default: false },
-    'publish-target': { type: 'string' },
-    help: { type: 'boolean', short: 'h', default: false },
-  },
-});
-
 const command = positionals[0] || 'status';
 
 if (values.help) {
   process.stdout.write(
-    'Usage: node scripts/pipeline.mjs <status|ingest|model|synthesize|build-cleanroom|publish|run> [options]\n',
+    'Usage: node scripts/pipeline.mjs <status|ingest|model|synthesize|build-cleanroom|publish|run> [--project-root DIR] [options]\n',
   );
   process.exit(0);
 }
 
 try {
+  if (positionals.length > 1) throw new Error('Specify one pipeline command at a time.');
+  if (command === 'publish' || (command === 'run' && values['publish-target'])) {
+    checkTarget(command === 'run' ? values['publish-target'] : values.target || 'github-pages',
+      values.repo || DEFAULT_REPO, values.branch ?? PAGES_BRANCH);
+  }
+  if (command !== 'status') verifyProject(command);
   if (command === 'status') status();
   else if (command === 'ingest') process.stdout.write(ingest(values.online) + '\n');
   else if (command === 'model') process.stdout.write(model(values['with-matlab']) + '\n');
@@ -456,8 +413,6 @@ try {
     synthesize(values.online);
     if (values['publish-target']) publish({ ...values, target: values['publish-target'] });
     else buildCleanroom();
-  } else {
-    throw new Error('Unknown subcommand: ' + command);
   }
 } catch (err) {
   process.stderr.write('[pipeline] FAILED: ' + err.message + '\n');

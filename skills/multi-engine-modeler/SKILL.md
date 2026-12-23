@@ -6,6 +6,8 @@ license: Apache-2.0
 
 # Multi-Engine Modeler (`model` Stage)
 
+This stage needs an authorized production project. See [separate prerequisites](../../references/en/workflow.md) or use the [standalone example](../../references/en/evidence.md).
+
 Stage 2 sub-skill of **Threshold Intelligence Suite (ASC v1.1)**. Runs deterministic, cross-city econometric modeling across MATLAB and Python engines in isolated temporary workspaces.
 
 ## Capabilities

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="194" viewBox="0 0 800 194" role="img" aria-labelledby="t">
+<title id="t">阈值 · 港口核数台 · 港口统计与简报 · 120 → 150 (+25%)  |  4% → 25% (+21 pp)</title>
+<defs><pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M24 0H0V24" fill="none" stroke="#F1F5F9" stroke-width="1.5"/></pattern></defs>
+<rect width="800" height="194" fill="#FFFFFF"/>
+<rect x="1" y="1" width="798" height="192" fill="url(#swiss-grid)" stroke="#0F172A" stroke-width="1.5"/>
+<g fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+<rect x="35" y="32" width="10" height="10" fill="#C2410C"/>
+<text x="57" y="44" font-size="17" font-weight="600" fill="#334155">港口统计与简报</text>
+<text x="32" y="108" font-size="45" font-weight="650">阈值 · 港口核数台</text>
+<text x="35" y="157" fill="#C2410C" font-size="18" font-weight="600" font-family="Consolas, Cascadia Code, monospace">120 → 150 (+25%)  |  4% → 25% (+21 pp)</text>
+</g>
+<path d="M507 25V169" fill="none" stroke="#CBD5E1"/>
+<g transform="translate(536 25)" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="square">
+<g fill="none" stroke="#0F172A" stroke-width="2.5"><path d="M6 119h214M22 103h65l-11 12H33zM125 103h81l-12 12h-58z"/><path d="M29 100V61h50v39H29zm25 0V61M29 80h50M143 100V61h50v39h-50zm25 0V61m-25 19h50"/><path d="M143 58V38h25v20z" stroke="#C2410C" fill="#C2410C"/><path d="M79 26h120M174 36V11h17v25M151 26v10" stroke="#334155"/><path d="M95 78h32m-9-8 9 8-9 8" stroke="#C2410C"/></g></g>
+</svg>

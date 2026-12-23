@@ -61,7 +61,11 @@ function requestedPeriods(text) {
       const number = /(?:下半年|2)$/u.test(half[0]) ? 2 : 1;
       return [{ year, label: year + '-H' + number, grain: 'half', number }];
     }
-    return [{ year, label: year, grain: /^(?:全年度|全年|年度)/u.test(suffix) ? 'annual' : 'year' }];
+    if (/^(?:-?[HQ]\d|(?:第|前)?\d+\s*(?:月|季度)|-\d)/iu.test(suffix)) {
+      return [{ year, label: year + ' 期间格式', grain: 'invalid' }];
+    }
+    // A single observation in a year never establishes annual coverage.
+    return [{ year, label: year, grain: 'annual' }];
   });
   return { years: [...new Set(years.map(([year]) => year))], requests };
 }
@@ -85,7 +89,7 @@ function coversPeriod(observed, { year, label, grain, number }) {
   if (grain === 'invalid') return false;
   if (observed.has(label)) return true;
   if (grain === 'month') return false;
-  if (grain === 'year') return [...observed].some((value) => value.startsWith(year + '-'));
+  if (grain === 'annual') return [1, 2].every(h => coversPeriod(observed, {year, label:year + '-H' + h, grain:'half', number:h}));
   if (grain === 'half') return halfYearQuarters({ year, number }).every((quarter) => coversPeriod(observed, quarter));
   return periodMonths({ year, grain, number }).every((month) => observed.has(month));
 }
@@ -120,7 +124,7 @@ export function planEvidence(question, { directions = [], candidates = [], inten
     const numericFields = candidate.numeric_fields || candidate.numericFields || [];
     const fieldMeasures = new Set(Array.isArray(numericFields) ? numericFields.join(' ').match(MEASURE_PATTERN) || [] : []);
     const matchedRegions = regions.filter((name) => intent.regions ? candidate.region === name : String(candidate.region || '').includes(name));
-    const matchedMeasures = measures.filter((name) => intent.measures ? numericFields.includes(name) : fieldMeasures.has(name));
+    const matchedMeasures = measures.filter((name) => Array.isArray(numericFields) && (intent.measures ? numericFields.includes(name) : fieldMeasures.has(name)));
     const matchedTerms = [...matchedRegions, ...matchedMeasures];
     if ((regions.length || measures.length) && !matchedTerms.length) return null;
     const coverageStatus = candidate.coverage_status || candidate.coverageStatus || 'unknown';
@@ -136,6 +140,7 @@ export function planEvidence(question, { directions = [], candidates = [], inten
     const sourceUrls = tableSourceUrls(candidate);
     const sourceMatch = sourceUrls.length > 0;
     const rowsMatch = coverageStatus === 'matched_count'
+      && Number.isSafeInteger(candidate.returned_rows) && Number.isSafeInteger(candidate.numeric_measure_count)
       && candidate.returned_rows === candidate.expected_rows
       && candidate.returned_rows > 0
       && candidate.numeric_measure_count > 0;
@@ -155,7 +160,8 @@ export function planEvidence(question, { directions = [], candidates = [], inten
     return {
       id: candidate.id || '', title: candidate.title || '', provider: candidate.provider || '',
       matchedTerms, coverageStatus, evidenceGrade: candidate.evidence_grade || candidate.evidenceGrade || 'unassessed',
-      sourceVerified: sourceMatch, sourceLinkAvailable: sourceMatch,
+      // Discovery checks URL structure locally. No network verification is implied.
+      sourceVerified: false, sourceLinkAvailable: sourceMatch,
       period: [candidate.first_period, candidate.last_period].filter(Boolean).join('–') || candidate.period_scope || 'unspecified',
       sourceUrls, catalogUrl: evidenceUrlKey(candidate.catalog_url) ? candidate.catalog_url : '', checks,
       missingPeriods: missingPeriodLabels,
@@ -191,7 +197,7 @@ export function planEvidence(question, { directions = [], candidates = [], inten
   ];
   return {
     schemaVersion: 1, question: text,
-    intent: { measure, region, measures, regions, period, requestedPeriods: [...new Set(requests.filter(({ grain }) => grain !== 'year').map(({ label }) => label))] }, status,
+    intent: { measure, region, measures, regions, period, requestedPeriods: [...new Set(requests.map(({ label }) => label))] }, status,
     candidates: matches.map(({ complete: _complete, scopeMatches: _scopeMatches, periodMatch: _periodMatch, coveredPeriods: _coveredPeriods, ...item }) => item),
     directions: directions.filter((item) => {
       const metricMatch = !measures.length || measures.some((name) => listIncludesTerm(item.supported_metrics || item.metrics, name));

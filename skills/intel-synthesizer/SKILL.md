@@ -11,11 +11,13 @@ Stage 3 sub-skill of **Threshold Intelligence Suite (ASC v1.1)**. Bridges extern
 ## Capabilities
 
 1. **Dual-Track Intelligence Pairing**: Fetches fresh regional and sector news via Bocha Web Search API (with local seed fallback on timeout or offline mode) and pairs each item with matching verified statistical evidence.
-2. **Pre-Baked Executive Q&A Matrix**: Compiles 24 pre-verified Q&A analysis cards (`qa-presets.json`) linked directly to interactive chart panels, enabling instant, zero-hallucination responses on static hosting.
+2. **Edition questions**. Review the question cards in `qa-presets.json` against the corresponding charts and sources. The first public edition contains 25 questions.
 3. **Grounded Streaming Q&A Context**: Prepares curated, evidence-bounded context windows for local SSE LLM gateways with model allowlist enforcement and automatic preset fallback.
 4. **No-Negative-Echo Editorial Discipline**: Enforces crisp, evidence-first executive writing free of unverified claims or defensive filler.
 
-## Execution Entry
+## Production entry
+
+Run these commands only from a configured production project. See the [workflow](../../references/en/workflow.md) for separate data and script requirements.
 
 ```bash
 npm run pipeline -- synthesize           # Rebuild cards from local news seed

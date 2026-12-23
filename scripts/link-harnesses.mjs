@@ -22,8 +22,8 @@ const harnesses = [
   { id: 'claude-code', skillRoot: values['claude-dir'] || defaults[2].skillRoot },
 ];
 
+const res = await mountHarnessLinks({ ...CELL_META, workspaceRoot: repoRoot, harnesses });
 await linkWorkspace({ slug: CELL_META.slug, workspace: repoRoot, pointerFile: values.pointer });
-const res = await mountHarnessLinks({ ...CELL_META, workspaceRoot: repoRoot, harnesses, cleanLegacyCopies: true });
 for (const m of res.mounted) {
   console.log(`Mounted thin link [${m.harness}] -> ${m.skillFile}`);
 }

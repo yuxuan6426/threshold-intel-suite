@@ -1,0 +1,21 @@
+{
+  "repository": "yuxuan6426/threshold-intel-suite",
+  "homepage": "https://yuxuan6426.github.io/threshold-cockpit/",
+  "description": "Threshold Intelligence Suite · 面向数据编辑和分析师的证据核算与简报工具。用模拟港口案例复算货值变化、追溯分母和来源，导出 JSON、简报与校验回执。附《阈值》数字报的制作流程。",
+  "topics": [
+    "agent-skills",
+    "automation",
+    "cleanroom",
+    "data-journalism",
+    "open-data",
+    "zhejiang",
+    "data-quality",
+    "evidence-based",
+    "reproducible-research",
+    "statistical-literacy",
+    "nodejs",
+    "offline-first",
+    "data-provenance",
+    "github-pages"
+  ]
+}

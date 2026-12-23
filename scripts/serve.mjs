@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { readPublicFile } from '../src/kernel/manifest-guard.mjs';
+import { staticFiles } from './public-files.mjs';
+import { extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -9,14 +10,10 @@ const port = Number(process.env.PORT || 4173);
 
 createServer(async (req, res) => {
   try {
-    const reqPath = normalize((req.url || '/').split('?')[0]).replace(/^(\.\.[\/\\])+/u, '');
-    const rel = reqPath === '/' || reqPath === '\\' ? 'index.html' : reqPath.replace(/^[\/\\]+/u, '');
-    const file = join(dist, rel);
-    if (!file.startsWith(dist)) {
-      res.writeHead(403).end('Forbidden');
-      return;
-    }
-    const bytes = await readFile(file);
+    const path = (req.url || '/').split('?')[0];
+    const file = path === '/' ? 'index.html' : path.slice(1);
+    if (!staticFiles.includes(file)) return res.writeHead(404).end('Not Found');
+    const bytes = await readPublicFile(dist, file);
     res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' }).end(bytes);
   } catch {
     res.writeHead(404).end('Not Found (run npm run build first)');

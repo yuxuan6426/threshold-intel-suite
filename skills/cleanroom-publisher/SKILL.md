@@ -18,10 +18,11 @@ Stage 4 sub-skill of **Threshold Intelligence Suite (ASC v1.1)**. Compiles one v
 3. **Zero-Exfiltration Cleanroom Gate**: Enforces a strict static file whitelist and blocks raw tables (`*.csv`, `*.jsonl`), source scripts (`*.py`, `*.m`), bare catalog codes, download attributes, and API keys.
 4. **Effective-Change Gate & Multi-Target Delivery**: Hashes semantic output (excluding build timestamps) and publishes only on real content changes to GitHub Pages, Tencent Cloud SCF/EdgeOne, or a local directory.
 
-## Execution Entry
+## Production entry
 
-```bash
-npm run cleanroom          # Compile multi-layout site & run both audit gates
-npm run publish:pages      # Effective-change publish to GitHub Pages cleanroom mirror
-npm run publish:tencent    # Package Tencent Cloud SCF / EdgeOne static bundle
-```
+Start with `node scripts/pipeline.mjs status`. Review [the production workflow](../../references/en/workflow.md). With an authorized, separate project, `npm run cleanroom` prepares a local build. Online services and remote publication require the intended account and target.
+
+- This stage publishes the separate reader. Its GitHub destination is always `gh-pages`. Preserve history and all unrelated assets. The 20-file manifest covers only the reader payload.
+- Keep the published guide and citations aligned with the edition. Use the reader repository's edition check for coordinated changes.
+- `--dry-run` exercises local production preparation. Check the live branch separately before publication. The Tencent target can deploy when EdgeOne is installed.
+- Maintain the suite's own product in its separate [site branch](../../docs/ARCHITECTURE.md).

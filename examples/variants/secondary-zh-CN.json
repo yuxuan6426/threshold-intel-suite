@@ -4,50 +4,52 @@
   "target": {
     "scene": "pipeline-interop"
   },
-  "edition": "多技能流水线协同视图",
-  "headline": "面向多 Agent 串联编排的「阈值政企数实情报自治套件」轻耦合回执与脉搏做梦节点",
-  "summary": "突出上下游零信任哈希交接与后台脉搏自动反刍，无缝嵌入复杂工程流水线。",
+  "edition": "复核清单",
+  "headline": "交接一份能复算的港口简报",
+  "summary": "模拟案例 · 先核对交付文件，再检查数字的统计范围。以下步骤使用项目自带的虚构数据。",
   "highlight": {
     "factId": "receipt-handoff",
-    "caption": "不共享隐式内存，纯靠磁盘契约文件与脉搏快照账本实现可重入协同",
+    "caption": "将输入、核算结果和简报放在一起。每次复算使用新的输出目录。",
     "metrics": [
       {
-        "value": "SHA-256",
-        "label": "上下游产物防篡改校验"
+        "value": "2",
+        "label": "回执核对的文件"
       },
       {
-        "value": "O(1)",
-        "label": "单条目快照原子回滚"
+        "value": "1",
+        "label": "另存的原始输入"
       }
     ]
   },
   "sections": [
     {
-      "title": "流水线互操作与脉搏自生长",
+      "title": "交给下一位复核人",
       "entries": [
         {
           "factId": "receipt-handoff",
-          "subtitle": "支持断点续跑与后台自动做梦的文件协议",
+          "subtitle": "在仓库根目录运行 Node.js 22.13 或更高版本。",
           "bullets": [
             {
               "detailId": "hash-verify",
-              "text": "下游节点启动前自动核验上游 receipt.json 的 SHA-256 指纹，阻断脏数据向下游扩散。"
+              "text": "运行 node scripts/evidence.mjs --case examples/trade-evidence-case.json --out-dir out/port-a，得到 evidence.json、decision-brief.md 和 receipt.json。"
             },
             {
               "detailId": "snapshot-rollback",
-              "text": "通过 pulse 做梦保留每次自动合并前的完整快照，支持异常增量一键无损回退。"
+              "text": "运行 node scripts/evidence.mjs --verify out/port-a。若有改动，保留原目录，把新结果另存到 out/port-b 再核对。"
             }
-          ]
+          ],
+          "title": "核对文件"
         },
         {
           "factId": "core-pipeline",
-          "subtitle": "标准化局部编译单元",
+          "subtitle": "回执检查文件一致性。另行核实来源和统计口径。",
           "bullets": [
             {
               "detailId": "gate-check",
-              "text": "以统一退出码向编排层反馈审计结果，确保单步产物达标后再放行下游。"
+              "text": "核实青岬两期单位和市场一致，再复算 150 ÷ 120 − 1。蓝湾缺少两期全部市场货值，在待补项中列明。"
             }
-          ]
+          ],
+          "title": "复算关键数字"
         }
       ]
     }
